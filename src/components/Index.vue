@@ -8,10 +8,7 @@
         <a>Turn order deck</a>
       </div>
     </div>
-    <hr />
-    <div class="turn-order">
-      <TurnOrder />
-    </div>
+    <TurnOrder />
   </div>
 </template>
 
@@ -26,3 +23,15 @@ export default Vue.extend({
   }
 });
 </script>
+
+<style lang="scss">
+.index {
+  height: 100%;
+  .main-nav {
+    height: 20%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+}
+</style>

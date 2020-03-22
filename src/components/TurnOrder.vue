@@ -1,10 +1,13 @@
 <template>
-  <div id="turn-order">
+  <div id="turns-container">
     <div id="used-turns">
       <span v-for="(item, index) in usedTurns" :key="item + index">
         {{ item }}
       </span>
     </div>
+    <span id="current-turn"> 
+      {{ currentTurn }}
+    </span>
     <button @click="nextTurn">Next turn</button>
   </div>
 </template>
@@ -18,8 +21,9 @@ export default Vue.extend({
     return {
       // Hard-coded for two players
       players: ["1", "1", "2", "2", "N", "N"],
-      remainingTurns: [] as Array<String>,
-      usedTurns: [] as Array<String>
+      remainingTurns: [] as Array<string>,
+      usedTurns: [] as Array<string>,
+      currentTurn: "?"
     };
   },
   methods: {
@@ -27,13 +31,14 @@ export default Vue.extend({
       if (this.remainingTurns.length === 0) {
         this.startNewRound();
       }
-      this.usedTurns.push(this.remainingTurns.shift()!);
+      this.currentTurn = this.remainingTurns.shift()!;
+      this.usedTurns.push(this.currentTurn);
     },
     startNewRound(): void {
       this.usedTurns = [];
       this.remainingTurns = this.shuffle(this.players);
     },
-    shuffle(items: String[]) {
+    shuffle(items: string[]) {
       const array = [...items];
       for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -46,12 +51,20 @@ export default Vue.extend({
 </script>
 
 <style lang="scss">
-#turn-order {
+#turns-container{
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
   #used-turns {
     span:last-of-type {
-      display: block;
-      font-size: 5em;
+      display: none;
     }
+  }
+  #current-turn {
+    display: block;
+    font-size: 5em;
   }
   button {
     border-radius: 50%;
