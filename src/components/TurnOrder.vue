@@ -5,9 +5,20 @@
         {{ item }}
       </span>
     </div>
-    <span id="current-turn"> 
+    <span v-if="showNextTurn" id="next-turn">
+      {{ nextPlayer }}
+    </span>
+    <span v-else id="current-turn">
       {{ currentTurn }}
     </span>
+    <button
+      class="peek-btn"
+      :disabled="peekDisabled"
+      @mousedown="peekNextTurn"
+      @mouseup="hideNextTurn"
+    >
+      Peek
+    </button>
     <button @click="nextTurn">Next turn</button>
   </div>
 </template>
@@ -23,8 +34,15 @@ export default Vue.extend({
       players: ["1", "1", "2", "2", "N", "N"],
       remainingTurns: [] as Array<string>,
       usedTurns: [] as Array<string>,
-      currentTurn: "?"
+      currentTurn: "?",
+      nextPlayer: "",
+      showNextTurn: false
     };
+  },
+  computed: {
+    peekDisabled(): boolean {
+      return this.remainingTurns.length === 0 && this.usedTurns.length === 0;
+    }
   },
   methods: {
     nextTurn(): void {
@@ -33,6 +51,18 @@ export default Vue.extend({
       }
       this.currentTurn = this.remainingTurns.shift()!;
       this.usedTurns.push(this.currentTurn);
+    },
+    peekNextTurn(): void {
+      this.showNextTurn = true;
+
+      if (this.remainingTurns.length === 0) {
+        this.startNewRound();
+      }
+
+      this.nextPlayer = this.remainingTurns[0];
+    },
+    hideNextTurn(): void {
+      this.showNextTurn = false;
     },
     startNewRound(): void {
       this.usedTurns = [];
@@ -51,7 +81,7 @@ export default Vue.extend({
 </script>
 
 <style lang="scss">
-#turns-container{
+#turns-container {
   height: 80%;
   display: flex;
   flex-direction: column;
@@ -61,6 +91,8 @@ export default Vue.extend({
     span:last-of-type {
       display: none;
     }
+  }
+  #next-turn {
   }
   #current-turn {
     display: block;
