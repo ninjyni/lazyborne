@@ -8,7 +8,7 @@
     <span id="current-turn"> 
       {{ currentTurn }}
     </span>
-    <button @click="nextTurn">Next turn</button>
+    <button class="next-turn-btn" @click="nextTurn">Next turn</button>
   </div>
 </template>
 
@@ -51,7 +51,7 @@ export default Vue.extend({
 </script>
 
 <style lang="scss">
-#turns-container{
+#turns-container {
   height: 80%;
   display: flex;
   flex-direction: column;
@@ -66,13 +66,14 @@ export default Vue.extend({
     display: block;
     font-size: 5em;
   }
-  button {
+  .next-turn-btn {
     border-radius: 50%;
     height: 10em;
     width: 10em;
     border: none;
     background-color: #750238;
-    color: #cc0260;
+    //color: #cc0260;
+    color: lightgrey;
   }
 }
 </style>
