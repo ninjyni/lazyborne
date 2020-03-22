@@ -5,12 +5,14 @@
         {{ item }}
       </span>
     </div>
-    <span v-if="showNextTurn" id="next-turn">
-      {{ nextPlayer }}
-    </span>
-    <span v-else id="current-turn">
-      {{ currentTurn }}
-    </span>
+    <div class="turn-container">
+      <div v-if="showNextTurn" class="next-turn">
+        {{ nextPlayer }}
+      </div>
+      <div v-else class="current-turn">
+        {{ currentTurn }}
+      </div>
+    </div>
     <button
       class="peek-btn"
       :disabled="peekDisabled"
@@ -87,25 +89,50 @@ export default Vue.extend({
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
+
   #used-turns {
     span:last-of-type {
       display: none;
     }
   }
-  #next-turn {
+
+  .turn-container {
+    height: 50%;
+    width: 50%;
+    font-size: 7em;
+    vertical-align: middle;
+
+    .current-turn {
+      height: 100%;
+      background: #ebebeb;
+    }
+
+    .next-turn {
+      height: 100%;
+      background: #e0e0e0;
+    }
   }
-  #current-turn {
-    display: block;
-    font-size: 5em;
-  }
+
   .next-turn-btn {
     border-radius: 50%;
     height: 10em;
     width: 10em;
     border: none;
     background-color: #750238;
-    //color: #cc0260;
     color: lightgrey;
+  }
+
+  .peek-btn {
+    border-radius: 5%;
+    height: 3em;
+    width: 7em;
+    border: none;
+    background-color: #0f7173;
+    color: lightgrey;
+
+    &:disabled {
+      background-color: lightslategrey;
+    }
   }
 }
 </style>
