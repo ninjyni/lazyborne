@@ -17,7 +17,9 @@
       class="peek-btn"
       :disabled="peekDisabled"
       @mousedown="peekNextTurn"
+      @touchstart.prevent="peekNextTurn"
       @mouseup="hideNextTurn"
+      @touchend.prevent="hideNextTurn"
     >
       Peek
     </button>
