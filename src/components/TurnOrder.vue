@@ -5,13 +5,11 @@
         {{ item }}
       </span>
     </div>
-    <div class="turn-container">
-      <div v-if="showNextTurn" class="next-turn">
-        {{ nextPlayer }}
-      </div>
-      <div v-else class="current-turn">
-        {{ currentTurn }}
-      </div>
+    <div v-if="showNextTurn" class="turn-indicator next-turn">
+      {{ nextPlayer }}
+    </div>
+    <div v-else class="turn-indicator current-turn">
+      {{ currentTurn }}
     </div>
     <button
       class="peek-btn"
@@ -86,39 +84,51 @@ export default Vue.extend({
 
 <style lang="scss">
 #turns-container {
-  height: 80%;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: flex-end;
   align-items: center;
 
   #used-turns {
-    span:last-of-type {
-      display: none;
+    display: flex;
+    align-items: center;
+    min-height: 20px;
+    margin-bottom: 10px;
+
+    span {
+      margin: 0px 3px;
+
+      &:last-of-type {
+        display: none;
+      }
     }
   }
 
-  .turn-container {
-    height: 50%;
+  .turn-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 50%;
+    height: 40%;
+    margin: 15px;
     font-size: 7em;
-    vertical-align: middle;
+    border-radius: 5%;
+  }
 
-    .current-turn {
-      height: 100%;
-      background: #ebebeb;
-    }
+  .current-turn {
+    background: #ebebeb;
+  }
 
-    .next-turn {
-      height: 100%;
-      background: #e0e0e0;
-    }
+  .next-turn {
+    background: #e0e0e0;
   }
 
   .next-turn-btn {
     border-radius: 50%;
     height: 10em;
     width: 10em;
+    margin: 2em;
     border: none;
     background-color: #750238;
     color: lightgrey;
@@ -128,6 +138,7 @@ export default Vue.extend({
     border-radius: 5%;
     height: 3em;
     width: 7em;
+    margin-top: 2em;
     border: none;
     background-color: #0f7173;
     color: lightgrey;

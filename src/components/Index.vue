@@ -1,13 +1,6 @@
 <template>
-  <div class="index">
-    <div class="main-nav">
-      <div>
-        <a>Setup</a>
-      </div>
-      <div>
-        <a>Turn order deck</a>
-      </div>
-    </div>
+  <div class="app-content">
+    <NavigationPanel />
     <TurnOrder />
   </div>
 </template>
@@ -15,23 +8,21 @@
 <script lang="ts">
 import Vue from "vue";
 import TurnOrder from "./TurnOrder.vue";
+import NavigationPanel from "./NavigationPanel.vue";
 
 export default Vue.extend({
   name: "Index",
   components: {
+    NavigationPanel,
     TurnOrder
   }
 });
 </script>
 
 <style lang="scss">
-.index {
-  height: 100%;
-  .main-nav {
-    height: 20%;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-  }
+.app-content {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
 </style>
