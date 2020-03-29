@@ -1,17 +1,18 @@
 <template>
   <div id="app">
-    <Index />
+    <NavigationPanel />
+    <RouterView />
   </div>
 </template>
 
 <script lang="ts">
 import Vue from "vue";
-import Index from "./components/Index.vue";
+import NavigationPanel from "./components/NavigationPanel.vue";
 
 export default Vue.extend({
   name: "App",
   components: {
-    Index
+    NavigationPanel
   }
 });
 </script>
@@ -19,13 +20,17 @@ export default Vue.extend({
 <style lang="scss">
 html {
   height: 100%;
+
   body {
     margin: 0px;
     padding: 0px;
     height: inherit;
     background-color: lightgrey;
+
     #app {
-      height: 100%;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
       font-family: Avenir, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
