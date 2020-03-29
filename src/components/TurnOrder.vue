@@ -11,25 +11,44 @@
     <div v-else class="turn-indicator current-turn">
       {{ currentTurn }}
     </div>
-    <button
-      class="peek-btn"
-      :disabled="peekDisabled"
-      @mousedown="peekNextTurn"
-      @touchstart.prevent="peekNextTurn"
-      @mouseup="hideNextTurn"
-      @touchend.prevent="hideNextTurn"
-    >
-      Peek
-    </button>
+    <div class="secondary-actions">
+      <button
+        class="btn"
+        :disabled="hasGameStarted"
+        @mousedown="peekNextTurn"
+        @touchstart.prevent="peekNextTurn"
+        @mouseup="hideNextTurn"
+        @touchend.prevent="hideNextTurn"
+      >
+        Peek
+      </button>
+      <button
+        class="btn"
+        :disabled="hasGameStarted"
+        @click="openReorderModal"
+      >
+        Reorder
+      </button>
+    </div>
     <button class="next-turn-btn" @click="nextTurn">Next turn</button>
+
+    <ReorderModal
+      v-if="isReorderModalOpen"
+      :items="remainingTurns"
+      @close="closeReorderModal"
+      />
   </div>
 </template>
 
 <script lang="ts">
 import Vue from "vue";
+import ReorderModal from "./ReorderModal.vue";
 
 export default Vue.extend({
   name: "TurnOrder",
+  components: {
+    ReorderModal
+  },
   data() {
     return {
       // Hard-coded for two players
@@ -38,11 +57,12 @@ export default Vue.extend({
       usedTurns: [] as Array<string>,
       currentTurn: "?",
       nextPlayer: "",
-      showNextTurn: false
+      showNextTurn: false,
+      isReorderModalOpen: false
     };
   },
   computed: {
-    peekDisabled(): boolean {
+    hasGameStarted(): boolean {
       return this.remainingTurns.length === 0 && this.usedTurns.length === 0;
     }
   },
@@ -77,12 +97,18 @@ export default Vue.extend({
         [array[i], array[j]] = [array[j], array[i]];
       }
       return array;
+    },
+    openReorderModal(): void {
+      this.isReorderModalOpen = true;
+    },
+    closeReorderModal(): void {
+      this.isReorderModalOpen = false;
     }
   }
 });
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 #turns-container {
   flex: 1;
   display: flex;
@@ -134,17 +160,19 @@ export default Vue.extend({
     color: lightgrey;
   }
 
-  .peek-btn {
-    border-radius: 5%;
-    height: 3em;
-    width: 7em;
-    margin-top: 2em;
-    border: none;
-    background-color: #0f7173;
-    color: lightgrey;
+  .secondary-actions {
+    .btn {
+      border-radius: 5%;
+      height: 3em;
+      width: 7em;
+      margin: 2em 1em 0;
+      border: none;
+      background-color: #0f7173;
+      color: lightgrey;
 
-    &:disabled {
-      background-color: lightslategrey;
+      &:disabled {
+        background-color: lightslategrey;
+      }
     }
   }
 }
