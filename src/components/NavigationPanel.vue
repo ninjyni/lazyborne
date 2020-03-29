@@ -1,7 +1,7 @@
 <template>
   <div class="main-nav">
-    <a>Setup</a>
-    <a>Turn order deck</a>
+    <RouterLink to="/setup">Setup</RouterLink>
+    <RouterLink to="/turn-order">Turn order deck</RouterLink>
   </div>
 </template>
 

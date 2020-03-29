@@ -1,20 +1,18 @@
 <template>
   <div class="app-content">
     <NavigationPanel />
-    <TurnOrder />
+    <RouterView />
   </div>
 </template>
 
 <script lang="ts">
 import Vue from "vue";
-import TurnOrder from "./TurnOrder.vue";
 import NavigationPanel from "./NavigationPanel.vue";
 
 export default Vue.extend({
   name: "Index",
   components: {
-    NavigationPanel,
-    TurnOrder
+    NavigationPanel
   }
 });
 </script>
