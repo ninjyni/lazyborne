@@ -1,7 +1,7 @@
 <template>
   <div id="turns-container">
     <div id="used-turns">
-      <span v-for="(item, index) in usedTurns" :key="item + index">
+      <span v-for="(item, index) in usedTurns" :key="item + index" :hidden="index === usedTurns.length-1 && currentTurn !== ''">
         {{ item }}
       </span>
     </div>
@@ -12,7 +12,7 @@
       {{ currentTurn }}
     </div>
     <button
-      class="peek-btn"
+      class="btn"
       :disabled="peekDisabled"
       @mousedown="peekNextTurn"
       @touchstart.prevent="peekNextTurn"
@@ -20,6 +20,15 @@
       @touchend.prevent="hideNextTurn"
     >
       Peek
+    </button>
+    <button v-if="showSunder"
+      id="sunder"
+      class="btn"
+      :disabled="peekDisabled"
+      @click="shuffleNemesisCardsToDeck"
+    >
+      Sunder
+      <br/>
     </button>
     <button class="next-turn-btn" @click="nextTurn">Next turn</button>
   </div>
@@ -38,7 +47,8 @@ export default Vue.extend({
       usedTurns: [] as Array<string>,
       currentTurn: "?",
       nextPlayer: "",
-      showNextTurn: false
+      showNextTurn: false,
+      showSunder: true
     };
   },
   computed: {
@@ -77,6 +87,22 @@ export default Vue.extend({
         [array[i], array[j]] = [array[j], array[i]];
       }
       return array;
+    },
+    shuffleNemesisCardsToDeck() {
+      const usedNs = this.usedTurns.filter(i => i === "N").length;
+      if (usedNs === 0 || this.currentTurn !== "N") {
+        return;
+      }
+      if (confirm("Sekoitetaanko Nemesis-vuorot pakkaan?")) {
+        this.usedTurns = this.usedTurns.filter(i => i !== "N");
+        this.remainingTurns.push("N");
+        if (usedNs === 2) {
+          this.remainingTurns.push("N");
+        }
+        this.remainingTurns = this.shuffle(this.remainingTurns);
+        this.currentTurn = "";
+        this.showSunder = false;
+      }
     }
   }
 });
@@ -99,9 +125,9 @@ export default Vue.extend({
     span {
       margin: 0px 3px;
 
-      &:last-of-type {
-        display: none;
-      }
+      // &:last-of-type {
+      //   display: none;
+      //}
     }
   }
 
@@ -134,7 +160,7 @@ export default Vue.extend({
     color: lightgrey;
   }
 
-  .peek-btn {
+  .btn {
     border-radius: 5%;
     height: 3em;
     width: 7em;
