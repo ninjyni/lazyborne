@@ -1,7 +1,7 @@
 <template>
   <div id="turns-container">
     <div id="used-turns">
-      <span v-for="(item, index) in usedTurns" :key="item + index">
+      <span v-for="(item, index) in usedTurns" :key="item + index" :hidden="index === usedTurns.length-1 && currentTurn !== ''">
         {{ item }}
       </span>
     </div>
@@ -29,6 +29,14 @@
       >
         Reorder
       </button>
+      <button v-if="showSunder"
+        id="sunder"
+        class="btn"
+        :disabled="hasGameStarted"
+        @click="shuffleNemesisCardsToDeck"
+      >
+        Sunder
+    </button>
     </div>
     <button class="next-turn-btn" @click="nextTurn">Next turn</button>
 
@@ -58,6 +66,7 @@ export default Vue.extend({
       currentTurn: "?",
       nextPlayer: "",
       showNextTurn: false,
+      showSunder: true,
       isReorderModalOpen: false
     };
   },
@@ -98,6 +107,22 @@ export default Vue.extend({
       }
       return array;
     },
+    shuffleNemesisCardsToDeck() {
+      const usedNs = this.usedTurns.filter(i => i === "N").length;
+      if (usedNs === 0 || this.currentTurn !== "N") {
+        return;
+      }
+      if (confirm("Sekoitetaanko Nemesis-vuorot pakkaan?")) {
+        this.usedTurns = this.usedTurns.filter(i => i !== "N");
+        this.remainingTurns.push("N");
+        if (usedNs === 2) {
+          this.remainingTurns.push("N");
+        }
+        this.remainingTurns = this.shuffle(this.remainingTurns);
+        this.currentTurn = "";
+        this.showSunder = false;
+      }
+    },
     openReorderModal(): void {
       this.isReorderModalOpen = true;
     },
@@ -124,10 +149,6 @@ export default Vue.extend({
 
     span {
       margin: 0px 3px;
-
-      &:last-of-type {
-        display: none;
-      }
     }
   }
 
