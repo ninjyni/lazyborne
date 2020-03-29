@@ -7,6 +7,10 @@ import Setup from "../components/Setup.vue"
 Vue.use(VueRouter);
 const routes = [
   {
+    path: '/',
+    redirect: '/setup'
+  },
+  {
     path: "/turn-order",
     name: "turn-order",
     component: TurnOrder
