@@ -50,7 +50,7 @@
 
 <script lang="ts">
 import Vue from "vue";
-import ReorderModal from "./ReorderModal.vue";
+import ReorderModal from "../modals/ReorderModal.vue";
 
 export default Vue.extend({
   name: "TurnOrder",
@@ -126,7 +126,8 @@ export default Vue.extend({
     openReorderModal(): void {
       this.isReorderModalOpen = true;
     },
-    closeReorderModal(): void {
+    closeReorderModal(reorderedItems: string[]): void {
+      this.remainingTurns = reorderedItems;
       this.isReorderModalOpen = false;
     }
   }

@@ -1,25 +1,23 @@
 <template>
-  <transition name="modal-fade">
-    <div class="modal-backdrop">
-      <div class="modal">
-        <div class="modal-header">
-          <slot name="header">
-            Default title
-          </slot>
-        </div>
-        <div class="modal-body">
-          <slot name="body">
-            Default body
-          </slot>
-        </div>
-        <div class="modal-footer">
-          <slot name="footer">
-            Default footer
-          </slot>
-        </div>
+  <div class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <slot name="header">
+          Default title
+        </slot>
+      </div>
+      <div class="modal-body">
+        <slot name="body">
+          Default body
+        </slot>
+      </div>
+      <div class="modal-footer">
+        <slot name="footer">
+          Default footer
+        </slot>
       </div>
     </div>
-  </transition>
+  </div>
 </template>
 
 <script lang="ts">
