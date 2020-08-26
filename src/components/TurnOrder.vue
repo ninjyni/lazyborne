@@ -145,11 +145,11 @@ export default Vue.extend({
   #used-turns {
     display: flex;
     align-items: center;
-    min-height: 20px;
     margin-bottom: 10px;
 
     span {
-      margin: 0px 3px;
+      font-size: 2em;
+      margin: 0px 5px;
     }
   }
 
