@@ -10,7 +10,7 @@
           :key="item + index"
           class="reorder-item"
         >
-          {{ item }}
+          {{ item.name }}
         </div>
       </Draggable>
     </template>

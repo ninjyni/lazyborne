@@ -1,15 +1,15 @@
 <template>
   <div id="turns-container">
     <div id="used-turns">
-      <span v-for="(item, index) in usedTurns" :key="item + index" :hidden="index === usedTurns.length-1 && currentTurn !== ''">
-        {{ item }}
+      <span v-for="(player, index) in usedTurns" :key="player + index" :hidden="index === usedTurns.length-1 && currentPlayer.name !== ''">
+        {{ player.name }}
       </span>
     </div>
     <div v-if="showNextTurn" class="turn-indicator next-turn">
-      {{ nextPlayer }}
+      {{ nextPlayer.name }}
     </div>
     <div v-else class="turn-indicator current-turn">
-      {{ currentTurn }}
+      {{ currentPlayer.name }}
     </div>
     <div class="secondary-actions">
       <button
@@ -32,7 +32,7 @@
       <button v-if="showSunder"
         id="sunder"
         class="btn"
-        :disabled="hasGameStarted"
+        :disabled="hasGameStarted || !currentPlayer.isNemesis()"
         @click="shuffleNemesisCardsToDeck"
       >
         Sunder
@@ -51,6 +51,9 @@
 <script lang="ts">
 import Vue from "vue";
 import ReorderModal from "../modals/ReorderModal.vue";
+import Mage from "../model/Mage";
+import Nemesis from "../model/Nemesis";
+import Player from "../model/Player";
 
 export default Vue.extend({
   name: "TurnOrder",
@@ -60,15 +63,20 @@ export default Vue.extend({
   data() {
     return {
       // Hard-coded for two players
-      players: ["1", "1", "2", "2", "N", "N"],
-      remainingTurns: [] as Array<string>,
-      usedTurns: [] as Array<string>,
-      currentTurn: "?",
-      nextPlayer: "",
+      players: [] as Array<Player>,
+      remainingTurns: [] as Array<Player>,
+      usedTurns: [] as Array<Player>,
+      currentPlayer: Player.empty(),
+      nextPlayer: Player.empty(),
       showNextTurn: false,
       showSunder: true,
       isReorderModalOpen: false
     };
+  },
+  created() {
+    const mages = ["1", "1", "2", "2"].map(name => new Mage(name));
+    const nemeses = ["N", "N"].map(name => new Nemesis(name));
+    this.players = mages.concat(nemeses);
   },
   computed: {
     hasGameStarted(): boolean {
@@ -80,8 +88,8 @@ export default Vue.extend({
       if (this.remainingTurns.length === 0) {
         this.startNewRound();
       }
-      this.currentTurn = this.remainingTurns.shift()!;
-      this.usedTurns.push(this.currentTurn);
+      this.currentPlayer = this.remainingTurns.shift()!;
+      this.usedTurns.push(this.currentPlayer);
     },
     peekNextTurn(): void {
       this.showNextTurn = true;
@@ -99,7 +107,7 @@ export default Vue.extend({
       this.usedTurns = [];
       this.remainingTurns = this.shuffle(this.players);
     },
-    shuffle(items: string[]) {
+    shuffle(items: Player[]) {
       const array = [...items];
       for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -108,25 +116,21 @@ export default Vue.extend({
       return array;
     },
     shuffleNemesisCardsToDeck() {
-      const usedNs = this.usedTurns.filter(i => i === "N").length;
-      if (usedNs === 0 || this.currentTurn !== "N") {
+      const usedNs = this.usedTurns.filter(i => i.isNemesis());
+      if (usedNs.length === 0) {
         return;
       }
       if (confirm("Sekoitetaanko Nemesis-vuorot pakkaan?")) {
-        this.usedTurns = this.usedTurns.filter(i => i !== "N");
-        this.remainingTurns.push("N");
-        if (usedNs === 2) {
-          this.remainingTurns.push("N");
-        }
-        this.remainingTurns = this.shuffle(this.remainingTurns);
-        this.currentTurn = "";
+        this.usedTurns = this.usedTurns.filter(i => !i.isNemesis());
+        this.remainingTurns = this.shuffle(this.remainingTurns.concat(usedNs));
+        this.currentPlayer = Player.empty();
         this.showSunder = false;
       }
     },
     openReorderModal(): void {
       this.isReorderModalOpen = true;
     },
-    closeReorderModal(reorderedItems: string[]): void {
+    closeReorderModal(reorderedItems: Player[]): void {
       this.remainingTurns = reorderedItems;
       this.isReorderModalOpen = false;
     }
