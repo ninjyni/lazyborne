@@ -1,5 +1,6 @@
 <template>
   <div id="turns-container">
+    <h3>{{ nemesisName }}</h3>
     <div id="used-turns">
       <span v-for="(player, index) in usedTurns" :key="player + index" :hidden="index === usedTurns.length-1 && currentPlayer.name !== ''">
         {{ player.name }}
@@ -50,6 +51,8 @@
 
 <script lang="ts">
 import Vue from "vue";
+import { mapGetters } from "vuex";
+import { NEMESIS_NAME } from "../store/index";
 import ReorderModal from "../modals/ReorderModal.vue";
 import Mage from "../model/Mage";
 import Nemesis from "../model/Nemesis";
@@ -79,6 +82,7 @@ export default Vue.extend({
     this.players = mages.concat(nemeses);
   },
   computed: {
+    ...mapGetters({ nemesisName: NEMESIS_NAME }),
     hasGameStarted(): boolean {
       return this.remainingTurns.length === 0 && this.usedTurns.length === 0;
     }

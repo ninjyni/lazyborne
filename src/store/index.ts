@@ -3,9 +3,22 @@ import Vuex from "vuex";
 
 Vue.use(Vuex);
 
+export const SELECT_NEMESIS = 'SELECT_NEMESIS';
+export const NEMESIS_NAME = 'NEMESIS_NAME';
+
 export default new Vuex.Store({
-  state: {},
-  mutations: {},
+  state: {
+    nemesis: ""
+  },
+  mutations: {
+    [SELECT_NEMESIS] (state, payload) {
+      state.nemesis = payload;
+    }
+  },
   actions: {},
-  modules: {}
+  getters: {
+    [NEMESIS_NAME]: state => {
+      return state.nemesis;
+    }
+  }
 });
