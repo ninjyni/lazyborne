@@ -2,8 +2,12 @@
   <div id="turns-container">
     <h3>{{ nemesisName }}</h3>
     <div id="used-turns">
-      <span v-for="(player, index) in usedTurns" :key="player + index" :hidden="index === usedTurns.length-1 && currentPlayer.name !== ''">
-        {{ player.name }}
+      <span
+        v-for="(player, index) in usedTurns"
+        :key="player + index" :hidden="index === usedTurns.length-1 && currentPlayer.name !== ''"
+        :class="{ 'used-nemesis-turn': player.isNemesis() }"
+      >
+        {{ player.name.charAt(0) }}
       </span>
     </div>
     <div v-if="showNextTurn" class="turn-indicator next-turn">
@@ -52,11 +56,12 @@
 <script lang="ts">
 import Vue from "vue";
 import { mapGetters } from "vuex";
-import { NEMESIS_NAME } from "../store/index";
+import { PLAYERS, SELECTED_NEMESIS } from "../store/index";
 import ReorderModal from "../modals/ReorderModal.vue";
 import Mage from "../model/Mage";
 import Nemesis from "../model/Nemesis";
 import Player from "../model/Player";
+import { shuffle } from "../helpers/array-helpers"
 
 export default Vue.extend({
   name: "TurnOrder",
@@ -65,8 +70,6 @@ export default Vue.extend({
   },
   data() {
     return {
-      // Hard-coded for two players
-      players: [] as Array<Player>,
       remainingTurns: [] as Array<Player>,
       usedTurns: [] as Array<Player>,
       currentPlayer: Player.empty(),
@@ -76,13 +79,8 @@ export default Vue.extend({
       isReorderModalOpen: false
     };
   },
-  created() {
-    const mages = ["1", "1", "2", "2"].map(name => new Mage(name));
-    const nemeses = ["N", "N"].map(name => new Nemesis(name));
-    this.players = mages.concat(nemeses);
-  },
   computed: {
-    ...mapGetters({ nemesisName: NEMESIS_NAME }),
+    ...mapGetters({ nemesisName: SELECTED_NEMESIS, players: PLAYERS }),
     hasGameStarted(): boolean {
       return this.remainingTurns.length === 0 && this.usedTurns.length === 0;
     }
@@ -109,15 +107,7 @@ export default Vue.extend({
     },
     startNewRound(): void {
       this.usedTurns = [];
-      this.remainingTurns = this.shuffle(this.players);
-    },
-    shuffle(items: Player[]) {
-      const array = [...items];
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-      return array;
+      this.remainingTurns = shuffle(this.players);
     },
     shuffleNemesisCardsToDeck() {
       const usedNs = this.usedTurns.filter(i => i.isNemesis());
@@ -126,7 +116,7 @@ export default Vue.extend({
       }
       if (confirm("Sekoitetaanko Nemesis-vuorot pakkaan?")) {
         this.usedTurns = this.usedTurns.filter(i => !i.isNemesis());
-        this.remainingTurns = this.shuffle(this.remainingTurns.concat(usedNs));
+        this.remainingTurns = shuffle(this.remainingTurns.concat(usedNs));
         this.currentPlayer = Player.empty();
         this.showSunder = false;
       }
@@ -154,10 +144,16 @@ export default Vue.extend({
     display: flex;
     align-items: center;
     margin-bottom: 10px;
+    height: 2.5em;
 
     span {
       font-size: 2em;
-      margin: 0px 5px;
+      padding: 0px 5px;
+      margin: 1px;
+    }
+
+    .used-nemesis-turn {
+      background: rgba(117, 2, 56, 0.1);
     }
   }
 
@@ -165,10 +161,10 @@ export default Vue.extend({
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50%;
+    width: 90%;
     height: 40%;
     margin: 15px;
-    font-size: 7em;
+    font-size: 4em;
     border-radius: 5%;
   }
 
