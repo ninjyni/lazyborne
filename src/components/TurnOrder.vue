@@ -58,8 +58,6 @@ import Vue from "vue";
 import { mapGetters } from "vuex";
 import { PLAYERS, SELECTED_NEMESIS } from "../store/index";
 import ReorderModal from "../modals/ReorderModal.vue";
-import Mage from "../model/Mage";
-import Nemesis from "../model/Nemesis";
 import Player from "../model/Player";
 import { shuffle } from "../helpers/array-helpers"
 
