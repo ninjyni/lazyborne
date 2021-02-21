@@ -5,15 +5,15 @@
       <span
         v-for="(player, index) in usedTurns"
         :key="player + index" :hidden="index === usedTurns.length-1 && currentPlayer.name !== ''"
-        :class="{ 'used-nemesis-turn': player.isNemesis() }"
+        :class="{ 'nemesis-turn': player.isNemesis() }"
       >
         {{ player.name.charAt(0) }}
       </span>
     </div>
-    <div v-if="showNextTurn" class="turn-indicator next-turn">
+    <div v-if="showNextTurn" class="turn-indicator next-turn" :class="{ 'nemesis-turn': nextPlayer.isNemesis() }">
       {{ nextPlayer.name }}
     </div>
-    <div v-else class="turn-indicator current-turn">
+    <div v-else class="turn-indicator current-turn" :class="{ 'nemesis-turn': currentPlayer.isNemesis() }">
       {{ currentPlayer.name }}
     </div>
     <div class="secondary-actions">
@@ -149,10 +149,6 @@ export default Vue.extend({
       padding: 0px 5px;
       margin: 1px;
     }
-
-    .used-nemesis-turn {
-      background: rgba(117, 2, 56, 0.1);
-    }
   }
 
   .turn-indicator {
@@ -182,6 +178,10 @@ export default Vue.extend({
     border: none;
     background-color: #750238;
     color: lightgrey;
+  }
+
+  .nemesis-turn {
+    background: rgba(117, 2, 56, 0.1);
   }
 
   .secondary-actions {
