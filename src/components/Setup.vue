@@ -33,6 +33,27 @@
         Select random mages
       </button>
     </div>
+
+    <h3>Supply Cards</h3>
+
+    <button class="randomize-btn" @click="selectRandomSupplyCards">
+      Select random supply cards
+    </button>
+
+    <h4 v-if="gems.length">Gems</h4>
+    <ul>
+      <li v-for="gem in gems" :key="gem">{{ gem }}</li>
+    </ul>
+
+    <h4 v-if="relics.length">Relics</h4>
+    <ul>
+      <li v-for="relic in relics" :key="relic">{{ relic }}</li>
+    </ul>
+
+    <h4 v-if="spells.length">Spells</h4>
+    <ul>
+      <li v-for="spell in spells" :key="spell">{{ spell }}</li>
+    </ul>
   </div>
 </template>
 
@@ -40,7 +61,7 @@
 import { shuffle } from "../helpers/array-helpers";
 import Vue from "vue";
 import { mapGetters, mapMutations } from "vuex";
-import { Mage, Nemesis } from "../enums/enums";
+import { Gem, Mage, Nemesis, Relic, Spell } from "../enums/enums";
 import { SELECTED_MAGES, SELECTED_NEMESIS, SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
 
 export default Vue.extend({
@@ -48,7 +69,10 @@ export default Vue.extend({
   data() {
     return {
       nemeses: Object.values(Nemesis),
-      mages: Object.values(Mage)
+      mages: Object.values(Mage),
+      gems: [] as Array<Gem>,
+      relics: [] as Array<Relic>,
+      spells: [] as Array<Spell>
     };
   },
   computed: {
@@ -75,6 +99,12 @@ export default Vue.extend({
       this.setNemesis(
         this.nemeses[Math.floor(Math.random() * this.nemeses.length)]
       );
+    },
+    // TODO save in store, if needed during play
+    selectRandomSupplyCards() {
+      this.gems = shuffle(Object.values(Gem)).slice(0, 3);
+      this.relics = shuffle(Object.values(Relic)).slice(0, 2);
+      this.spells = shuffle(Object.values(Spell)).slice(0, 4);
     }
   }
 });
@@ -87,6 +117,17 @@ export default Vue.extend({
   align-items: flex-start;
 
   margin: 10px;
+
+  h4 {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  ul {
+    list-style-type: none;
+    text-align: start;
+    margin-top: 5px;
+  }
 
   .select-label {
     margin-bottom: 5px;
