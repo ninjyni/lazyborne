@@ -81,6 +81,7 @@ export default Vue.extend({
       selectedMages: SELECTED_MAGES
     })
   },
+  //TODO Fix manual mage selection
   methods: {
     ...mapMutations({
       setNemesis: SELECT_NEMESIS,

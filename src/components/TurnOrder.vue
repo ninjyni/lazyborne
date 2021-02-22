@@ -40,10 +40,24 @@
         :disabled="hasGameStarted || !currentPlayer.isNemesis()"
         @click="shuffleNemesisCardsToDeck"
       >
-        Sunder
-    </button>
+          Sunder
+      </button>
+      <button
+        id="shuffle-mage-card"
+        class="btn"
+        :disabled="hasGameStarted"
+        @click="isShuffleMageCardToDeckModalOpen = true"
+      >
+          Shuffle mage to deck
+      </button>
     </div>
     <button class="next-turn-btn" @click="nextTurn">Next turn</button>
+
+    <ListSelectModal
+      v-if="isShuffleMageCardToDeckModalOpen"
+      :items="getUsedMageTurns()"
+      @close="shuffleMageCardToDeck"
+      />
 
     <ReorderModal
       v-if="isReorderModalOpen"
@@ -57,6 +71,7 @@
 import Vue from "vue";
 import { mapGetters } from "vuex";
 import { PLAYERS, SELECTED_NEMESIS } from "../store/index";
+import ListSelectModal from "../modals/ListSelectModal.vue"
 import ReorderModal from "../modals/ReorderModal.vue";
 import Player from "../model/Player";
 import { shuffle } from "../helpers/array-helpers"
@@ -64,6 +79,7 @@ import { shuffle } from "../helpers/array-helpers"
 export default Vue.extend({
   name: "TurnOrder",
   components: {
+    ListSelectModal,
     ReorderModal
   },
   data() {
@@ -74,7 +90,8 @@ export default Vue.extend({
       nextPlayer: Player.empty(),
       showNextTurn: false,
       showSunder: true,
-      isReorderModalOpen: false
+      isReorderModalOpen: false,
+      isShuffleMageCardToDeckModalOpen: false
     };
   },
   computed: {
@@ -106,6 +123,15 @@ export default Vue.extend({
     startNewRound(): void {
       this.usedTurns = [];
       this.remainingTurns = shuffle(this.players);
+    },
+    getUsedMageTurns(): Player[] {
+      const usedMageTurns = this.usedTurns.filter(player => player.isMage());
+      // Return unique values
+      return usedMageTurns.filter((mage, index) => usedMageTurns.findIndex(obj => obj.name === mage.name) === index);
+    },
+    shuffleMageCardToDeck(selected: Player) {
+        this.remainingTurns = shuffle(this.remainingTurns.concat(selected));
+        this.isShuffleMageCardToDeckModalOpen = false;
     },
     shuffleNemesisCardsToDeck() {
       const usedNs = this.usedTurns.filter(i => i.isNemesis());
@@ -188,7 +214,7 @@ export default Vue.extend({
     .btn {
       border-radius: 5%;
       height: 3em;
-      width: 7em;
+      min-width: 7em;
       margin: 2em 1em 0;
       border: none;
       background-color: #0f7173;

@@ -20,4 +20,8 @@ export default class Player {
     isNemesis(): boolean {
         return false;
     }
+
+    isMage(): boolean {
+        return false;
+    }
 }
