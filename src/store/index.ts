@@ -15,7 +15,7 @@ export default new Vuex.Store({
   state: {
     nemesis: "",
     players: [],
-    mages: ["1", "2"]
+    mages: []
   },
   mutations: {
     [SELECT_NEMESIS] (state, payload) {
@@ -36,8 +36,9 @@ export default new Vuex.Store({
     [PLAYERS]: state => {
       const nemeses = new Array(2).fill(new Nemesis(state.nemesis || "Nemesis"));
 
+      const mages = state.mages.length ? state.mages : ["1", "2"];
       //TODO hard-coded for two players
-      return state.mages.map(name => new Mage(name)).concat(state.mages.map(name => new Mage(name))).concat(nemeses);
+      return mages.map(name => new Mage(name)).concat(mages.map(name => new Mage(name))).concat(nemeses);
     }
   }
 });

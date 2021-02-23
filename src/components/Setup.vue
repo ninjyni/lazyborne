@@ -1,11 +1,7 @@
 <template>
   <div class="setup-container">
     <label for="nemesis-select" class="select-label">Nemesis</label>
-    <select
-      id="nemesis-select"
-      :value="nemesisName"
-      @change="nemesisSelected"
-    >
+    <select id="nemesis-select" :value="nemesisName">
       <option disabled value="">Select</option>
       <option v-for="nemesis in nemeses" :key="nemesis" :value="nemesis">
         {{ nemesis }}
@@ -60,9 +56,9 @@
 <script lang="ts">
 import { shuffle } from "../helpers/array-helpers";
 import Vue from "vue";
-import { mapGetters, mapMutations } from "vuex";
+import { mapMutations } from "vuex";
 import { Gem, Mage, Nemesis, Relic, Spell } from "../enums/enums";
-import { SELECTED_MAGES, SELECTED_NEMESIS, SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
+import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
 
 export default Vue.extend({
   name: "Setup",
@@ -76,25 +72,32 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapGetters({
-      nemesisName: SELECTED_NEMESIS,
-      selectedMages: SELECTED_MAGES
-    })
+    selectedMages: {
+      get () {
+        return this.$store.getters.SELECTED_MAGES;
+      },
+      set (value) {
+        this.setNemesis(value);
+      }
+    },
+    nemesisName: {
+      get() {
+        return this.$store.getters.SELECTED_NEMESIS;
+      },
+      set (value) {
+        this.setMages(value);
+      }
+    }
   },
-  //TODO Fix manual mage selection
   methods: {
     ...mapMutations({
       setNemesis: SELECT_NEMESIS,
-      setmages: SELECT_MAGES
+      setMages: SELECT_MAGES
     }),
-    // @ts-ignore
-    nemesisSelected(event) {
-      this.setNemesis(event.target.value);
-    },
     // TODO enable selecting the number of mages, now hard-coded for two
     selectRandomMages() {
       const randomized = shuffle(this.mages);
-      this.setmages(randomized.slice(0, 2));
+      this.setMages(randomized.slice(0, 2));
     },
     selectRandomNemesis() {
       this.setNemesis(
