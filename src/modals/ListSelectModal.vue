@@ -4,13 +4,15 @@
       Select player
     </template>
     <template #body>
-      <div
+      <label
         v-for="(item, index) in items"
         :key="item + index"
         class="select-item"
       >
-        <input type="radio" v-model="selected" :value="item" /> {{ item.name }}
-      </div>
+        <input type="radio" v-model="selected" :value="item" />
+        <span class="custom-radio-control"></span>
+        {{ item.name }}
+      </label>
     </template>
     <template #footer>
       <button @click="close" class="btn-ok">OK</button>
@@ -54,6 +56,26 @@ export default Vue.extend({
     align-items: center;
     justify-content: flex-start;
     font-size: 2em;
+    margin: 0.2em 0;
+
+    input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+
+      &:checked + .custom-radio-control {
+        background: radial-gradient(currentcolor 50%, rgba(255, 0, 0, 0) 51%);
+      }
+    }
+
+    .custom-radio-control {
+      display: block;
+      margin-right: 0.3em;
+      width: 0.7em;
+      height: 0.7em;
+      border-radius: 50%;
+      border: 0.1em solid currentColor;
+    }
   }
   // FIXME: extract button styles to common component or something
   .btn-ok {
