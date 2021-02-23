@@ -106,9 +106,9 @@ export default Vue.extend({
     },
     // TODO save in store, if needed during play
     selectRandomSupplyCards() {
-      this.gems = shuffle(Object.values(Gem)).slice(0, 3);
-      this.relics = shuffle(Object.values(Relic)).slice(0, 2);
-      this.spells = shuffle(Object.values(Spell)).slice(0, 4);
+      this.gems = shuffle(Object.values(Gem)).slice(0, 3).sort();
+      this.relics = shuffle(Object.values(Relic)).slice(0, 2).sort();
+      this.spells = shuffle(Object.values(Spell)).slice(0, 4).sort();
     }
   }
 });
