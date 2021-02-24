@@ -77,7 +77,7 @@ export default Vue.extend({
         return this.$store.getters.SELECTED_MAGES;
       },
       set (value) {
-        this.setNemesis(value);
+        this.setMages(value);
       }
     },
     nemesisName: {
@@ -85,7 +85,7 @@ export default Vue.extend({
         return this.$store.getters.SELECTED_NEMESIS;
       },
       set (value) {
-        this.setMages(value);
+        this.setNemesis(value);
       }
     }
   },
