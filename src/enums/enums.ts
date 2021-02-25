@@ -51,3 +51,8 @@ export enum Spell {
     Phoenix_Flame = "Phoenix Flame",
     Spectral_Echo = "Spectral Echo"
 }
+
+export enum CardPosition {
+    TOP = "Top",
+    BOTTOM = "Bottom"
+}

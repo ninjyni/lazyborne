@@ -50,6 +50,14 @@
       >
           Shuffle mage to deck
       </button>
+      <button
+        id="reveal-top-card-with-optional-move"
+        class="btn"
+        :disabled="hasGameStarted"
+        @click="isCardPositionModalOpen = true"
+      >
+          Quartz Shard
+      </button>
     </div>
     <button class="next-turn-btn" @click="nextTurn">Next turn</button>
 
@@ -64,6 +72,12 @@
       :items="remainingTurns"
       @close="closeReorderModal"
       />
+
+    <CardPositionModal
+      v-if="isCardPositionModalOpen"
+      :player="nextPlayer"
+      @close="moveTopPlayerCardToPosition"
+      />
   </div>
 </template>
 
@@ -71,14 +85,17 @@
 import Vue from "vue";
 import { mapGetters } from "vuex";
 import { PLAYERS, SELECTED_NEMESIS } from "../store/index";
+import CardPositionModal from "../modals/CardPositionModal.vue"
 import ListSelectModal from "../modals/ListSelectModal.vue"
 import ReorderModal from "../modals/ReorderModal.vue";
 import Player from "../model/Player";
 import { shuffle } from "../helpers/array-helpers"
+import { CardPosition } from "@/enums/enums";
 
 export default Vue.extend({
   name: "TurnOrder",
   components: {
+    CardPositionModal,
     ListSelectModal,
     ReorderModal
   },
@@ -87,17 +104,24 @@ export default Vue.extend({
       remainingTurns: [] as Array<Player>,
       usedTurns: [] as Array<Player>,
       currentPlayer: Player.empty(),
-      nextPlayer: Player.empty(),
       showNextTurn: false,
       showSunder: true,
       isReorderModalOpen: false,
-      isShuffleMageCardToDeckModalOpen: false
+      isShuffleMageCardToDeckModalOpen: false,
+      isCardPositionModalOpen: false
     };
   },
   computed: {
     ...mapGetters({ nemesisName: SELECTED_NEMESIS, players: PLAYERS }),
     hasGameStarted(): boolean {
       return this.remainingTurns.length === 0 && this.usedTurns.length === 0;
+    },
+    nextPlayer(): Player {
+       if (!this.remainingTurns.length) {
+        this.startNewRound();
+      }
+      this.currentPlayer = Player.empty();
+      return this.remainingTurns[0];
     }
   },
   methods: {
@@ -110,12 +134,6 @@ export default Vue.extend({
     },
     peekNextTurn(): void {
       this.showNextTurn = true;
-
-      if (this.remainingTurns.length === 0) {
-        this.startNewRound();
-      }
-
-      this.nextPlayer = this.remainingTurns[0];
     },
     hideNextTurn(): void {
       this.showNextTurn = false;
@@ -151,6 +169,12 @@ export default Vue.extend({
     closeReorderModal(reorderedItems: Player[]): void {
       this.remainingTurns = reorderedItems;
       this.isReorderModalOpen = false;
+    },
+    moveTopPlayerCardToPosition(value: CardPosition) {
+      if (value === CardPosition.BOTTOM) {
+        this.remainingTurns.push(this.remainingTurns.shift()!);
+      }
+      this.isCardPositionModalOpen = false;
     }
   }
 });
