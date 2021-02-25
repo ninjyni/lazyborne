@@ -19,7 +19,7 @@ export default Vue.extend({
   display: flex;
 
   .top-panel-link {
-    background-color: rgba(119, 136, 153, 0.5);
+    background-color: rgba(117, 2, 56, 0.8);
     flex: 1;
     color: lightgrey;
     text-decoration: none;
@@ -31,7 +31,7 @@ export default Vue.extend({
   }
 
   .router-link-active {
-    background-color: lightslategrey;
+    background-color: rgba(117, 2, 56, 1);
   }
 }
 </style>
