@@ -120,7 +120,6 @@ export default Vue.extend({
        if (!this.remainingTurns.length) {
         this.startNewRound();
       }
-      this.currentPlayer = Player.empty();
       return this.remainingTurns[0];
     }
   },
