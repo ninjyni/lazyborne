@@ -1,5 +1,6 @@
 <template>
   <div id="turns-container">
+    <a class="restart-icon" @click="restartGame">&#8634;</a>
     <h3>{{ nemesisName }}</h3>
     <div id="used-turns">
       <span
@@ -174,6 +175,13 @@ export default Vue.extend({
         this.remainingTurns.push(this.remainingTurns.shift()!);
       }
       this.isCardPositionModalOpen = false;
+    },
+    restartGame(): void {
+      if (confirm("Aloita uusi peli?")) {
+        this.currentPlayer = Player.empty();
+        this.showSunder = true;
+        this.startNewRound();
+      }
     }
   }
 });
@@ -186,6 +194,13 @@ export default Vue.extend({
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
+
+  .restart-icon {
+    align-self: flex-start;
+    font-size: 2em;
+    margin: 15px;
+    cursor: pointer;
+  }
 
   #used-turns {
     display: flex;
