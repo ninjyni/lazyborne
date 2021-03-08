@@ -147,6 +147,10 @@ export default Vue.extend({
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+
+    label {
+      font-size: 1.2em;
+    }
   }
 }
 </style>
