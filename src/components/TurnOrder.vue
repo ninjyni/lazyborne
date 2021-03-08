@@ -35,7 +35,8 @@
       >
         Reorder
       </button>
-      <button v-if="showSunder"
+      <button
+        v-if="showSunder"
         id="sunder"
         class="btn"
         :disabled="hasGameStarted || !currentPlayer.isNemesis()"
@@ -52,6 +53,7 @@
           Shuffle mage to deck
       </button>
       <button
+        v-if="showQuartzShard"
         id="reveal-top-card-with-optional-move"
         class="btn"
         :disabled="hasGameStarted"
@@ -85,13 +87,13 @@
 <script lang="ts">
 import Vue from "vue";
 import { mapGetters } from "vuex";
-import { PLAYERS, SELECTED_NEMESIS } from "../store/index";
+import { PLAYERS, SELECTED_MAGES, SELECTED_NEMESIS } from "../store/index";
 import CardPositionModal from "../modals/CardPositionModal.vue"
 import ListSelectModal from "../modals/ListSelectModal.vue"
 import ReorderModal from "../modals/ReorderModal.vue";
 import Player from "../model/Player";
 import { shuffle } from "../helpers/array-helpers"
-import { CardPosition } from "@/enums/enums";
+import { CardPosition, Mage } from "../enums/enums";
 
 export default Vue.extend({
   name: "TurnOrder",
@@ -114,7 +116,7 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapGetters({ nemesisName: SELECTED_NEMESIS, players: PLAYERS }),
+    ...mapGetters({ selectedMages: SELECTED_MAGES, nemesisName: SELECTED_NEMESIS, players: PLAYERS }),
     hasGameStarted(): boolean {
       return this.remainingTurns.length === 0 && this.usedTurns.length === 0;
     },
@@ -123,6 +125,9 @@ export default Vue.extend({
         this.startNewRound();
       }
       return this.remainingTurns[0];
+    },
+    showQuartzShard(): boolean {
+      return this.selectedMages.includes(Mage.Lash);
     }
   },
   methods: {
