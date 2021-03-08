@@ -60,7 +60,7 @@
           Quartz Shard
       </button>
     </div>
-    <button class="next-turn-btn" @click="nextTurn">Next turn</button>
+    <button class="next-turn-btn" @click="nextTurn" :disabled="!hasTurnChangeDelayPassed">Next turn</button>
 
     <ListSelectModal
       v-if="isShuffleMageCardToDeckModalOpen"
@@ -109,7 +109,8 @@ export default Vue.extend({
       showSunder: true,
       isReorderModalOpen: false,
       isShuffleMageCardToDeckModalOpen: false,
-      isCardPositionModalOpen: false
+      isCardPositionModalOpen: false,
+      hasTurnChangeDelayPassed: true
     };
   },
   computed: {
@@ -126,6 +127,8 @@ export default Vue.extend({
   },
   methods: {
     nextTurn(): void {
+      this.hasTurnChangeDelayPassed = false;
+      setTimeout(() => this.hasTurnChangeDelayPassed = true, 2000);
       if (this.remainingTurns.length === 0) {
         this.startNewRound();
       }
@@ -242,6 +245,11 @@ export default Vue.extend({
     border: none;
     background-color: #750238;
     color: lightgrey;
+    transition: background-color 100ms ease-in;
+
+    &:disabled {
+      background-color: lightslategrey;
+    }
   }
 
   .nemesis-turn {
