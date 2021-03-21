@@ -1,7 +1,9 @@
 <template>
   <div id="turns-container">
-    <a class="restart-icon" @click="restartGame">&#8634;</a>
-    <h3>{{ nemesisName }}</h3>
+    <div class="header-row">
+      <a class="restart-icon" @click="restartGame">&#8634;</a>
+      <h3 class="nemesis-name">{{ nemesisName }}</h3>
+    </div>
     <div id="used-turns">
       <span
         v-for="(player, index) in usedTurns"
@@ -203,11 +205,22 @@ export default Vue.extend({
   justify-content: flex-end;
   align-items: center;
 
-  .restart-icon {
-    align-self: flex-start;
-    font-size: 2em;
-    margin: 15px;
-    cursor: pointer;
+  .header-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    .restart-icon {
+      align-self: flex-start;
+      font-size: 2em;
+      margin: 15px;
+      cursor: pointer;
+    }
+
+    .nemesis-name {
+      flex: 1;
+      margin-left: -2.7em;
+    }
   }
 
   #used-turns {
@@ -228,7 +241,7 @@ export default Vue.extend({
     align-items: center;
     justify-content: center;
     width: 90%;
-    height: 40%;
+    height: 35%;
     margin: 15px;
     font-size: 4em;
     border-radius: 5%;
