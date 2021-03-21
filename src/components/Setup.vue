@@ -134,7 +134,17 @@ export default Vue.extend({
   }
 
   .randomize-btn {
-    margin-top: 10px;
+    margin-top: 1em;
+    border-radius: 5%;
+    height: 3em;
+    width: 70%;
+    border: none;
+    background-color: #0f7173;
+    color: lightgrey;
+  }
+
+  h3 + .randomize-btn {
+    margin-top: 0;
   }
 
   // Override vue-multiselect styles
