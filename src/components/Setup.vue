@@ -52,18 +52,14 @@
 </template>
 
 <script lang="ts">
-import { shuffle } from "../helpers/array-helpers";
 import Vue from "vue";
 import { mapMutations } from "vuex";
-import Multiselect from "vue-multiselect";
 import { Gem, Mage, Nemesis, Relic, Spell } from "../enums/enums";
 import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
+import { shuffle } from "../helpers/array-helpers";
 
 export default Vue.extend({
   name: "Setup",
-  components: {
-    Multiselect
-  },
   data() {
     return {
       nemeses: Object.values(Nemesis),
