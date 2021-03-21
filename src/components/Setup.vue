@@ -1,5 +1,16 @@
 <template>
   <div class="setup-container">
+    <h3>Expansions</h3>
+
+     <multiselect
+      v-model="selectedExpansions"
+      :options="expansions"
+      :multiple="true"
+      :searchable="false"
+      :close-on-select="false"
+      placeholder="Select expansions to use"
+    > </multiselect>
+
     <h3>Nemesis</h3>
 
     <multiselect
@@ -54,7 +65,7 @@
 <script lang="ts">
 import Vue from "vue";
 import { mapMutations } from "vuex";
-import { Gem, Mage, Nemesis, Relic, Spell } from "../enums/enums";
+import { ExpansionSet, Gem, Mage, Nemesis, Relic, Spell } from "../enums/enums";
 import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
 import { shuffle } from "../helpers/array-helpers";
 
@@ -66,7 +77,9 @@ export default Vue.extend({
       mages: Object.values(Mage),
       gems: [] as Array<Gem>,
       relics: [] as Array<Relic>,
-      spells: [] as Array<Spell>
+      spells: [] as Array<Spell>,
+      expansions: Object.values(ExpansionSet),
+      selectedExpansions: Object.values(ExpansionSet)
     };
   },
   computed: {
