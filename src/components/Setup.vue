@@ -1,32 +1,32 @@
 <template>
   <div class="setup-container">
-    <label for="nemesis-select" class="select-label">Nemesis</label>
-    <select id="nemesis-select" :value="nemesisName">
-      <option disabled value="">Select</option>
-      <option v-for="nemesis in nemeses" :key="nemesis" :value="nemesis">
-        {{ nemesis }}
-      </option>
-    </select>
+    <h3>Nemesis</h3>
+
+    <multiselect
+      v-model="nemesisName"
+      :options="nemeses"
+      :searchable="false"
+       placeholder="Select nemesis"
+    ></multiselect>
 
     <button class="randomize-btn" @click="selectRandomNemesis">
       Select random nemesis
     </button>
 
-    <div class="mage-setup">
-      <h3>Mages</h3>
+    <h3>Mages</h3>
 
-      <multiselect
-        v-model="selectedMages"
-        :options="mages"
-        :multiple="true"
-        :searchable="false"
-        :close-on-select="false"
-        > </multiselect>
+    <multiselect
+      v-model="selectedMages"
+      :options="mages"
+      :multiple="true"
+      :searchable="false"
+      :close-on-select="false"
+      placeholder="Select mages"
+    > </multiselect>
 
-      <button class="randomize-btn" @click="selectRandomMages">
-        Select random mages
-      </button>
-    </div>
+    <button class="randomize-btn" @click="selectRandomMages">
+      Select random mages
+    </button>
 
     <h3>Supply Cards</h3>
 
@@ -133,21 +133,8 @@ export default Vue.extend({
     margin-top: 5px;
   }
 
-  .select-label {
-    margin-bottom: 5px;
-    font-size: 1.17em;
-    font-weight: bold;
-  }
-
   .randomize-btn {
     margin-top: 10px;
-  }
-
-  .mage-setup {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 90%;
   }
 
   // Override vue-multiselect styles
