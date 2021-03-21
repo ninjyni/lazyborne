@@ -14,16 +14,14 @@
 
     <div class="mage-setup">
       <h3>Mages</h3>
-      <div v-for="mage in mages" :key="mage">
-        <input
-          :id="mage"
-          :value="mage"
-          name="mage"
-          type="checkbox"
-          v-model="selectedMages"
-        />
-        <label :for="mage">{{ mage }}</label>
-      </div>
+
+      <multiselect
+        v-model="selectedMages"
+        :options="mages"
+        :multiple="true"
+        :searchable="false"
+        :close-on-select="false"
+        > </multiselect>
 
       <button class="randomize-btn" @click="selectRandomMages">
         Select random mages
@@ -57,11 +55,15 @@
 import { shuffle } from "../helpers/array-helpers";
 import Vue from "vue";
 import { mapMutations } from "vuex";
+import Multiselect from "vue-multiselect";
 import { Gem, Mage, Nemesis, Relic, Spell } from "../enums/enums";
 import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
 
 export default Vue.extend({
   name: "Setup",
+  components: {
+    Multiselect
+  },
   data() {
     return {
       nemeses: Object.values(Nemesis),
@@ -114,6 +116,8 @@ export default Vue.extend({
 });
 </script>
 
+<style src="vue-multiselect/dist/vue-multiselect.min.css"></style>
+
 <style lang="scss">
 .setup-container {
   display: flex;
@@ -147,10 +151,16 @@ export default Vue.extend({
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    width: 90%;
+  }
 
-    label {
-      font-size: 1.2em;
-    }
+  // Override vue-multiselect styles
+  .multiselect__tag, .multiselect__option--highlight, .multiselect__option--highlight::after {
+    background: rgba(117, 2, 56, 0.8);
+  }
+
+  .multiselect__tag-icon::after {
+    color: lightgrey;
   }
 }
 </style>
