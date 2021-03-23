@@ -182,6 +182,11 @@ export default Vue.extend({
   // Override vue-multiselect styles
   .multiselect__tag, .multiselect__option--highlight, .multiselect__option--highlight::after {
     background: rgba(117, 2, 56, 0.8);
+    color: lightgrey;
+  }
+
+  .multiselect__tag {
+    font-size: 1.15em;
   }
 
   .multiselect__tag-icon::after {
