@@ -9,7 +9,7 @@
       :searchable="false"
       :close-on-select="false"
       placeholder="Select expansions to use"
-    > </multiselect>
+    ></multiselect>
 
     <h3>Nemesis</h3>
 
@@ -33,7 +33,7 @@
       :searchable="false"
       :close-on-select="false"
       placeholder="Select mages"
-    > </multiselect>
+    ></multiselect>
 
     <button class="randomize-btn" @click="selectRandomMages">
       Select random mages
@@ -65,7 +65,7 @@
 <script lang="ts">
 import Vue from "vue";
 import { mapMutations } from "vuex";
-import { ExpansionSet, Gem, Mage, Nemesis, Relic, Spell } from "../enums/enums";
+import { ExpansionSet, Gem, Mage, mageOptions, Nemesis, Relic, Spell } from "../enums/enums";
 import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
 import { shuffle } from "../helpers/array-helpers";
 
@@ -74,7 +74,6 @@ export default Vue.extend({
   data() {
     return {
       nemeses: Object.values(Nemesis),
-      mages: Object.values(Mage),
       gems: [] as Array<Gem>,
       relics: [] as Array<Relic>,
       spells: [] as Array<Spell>,
@@ -98,6 +97,12 @@ export default Vue.extend({
       set (value) {
         this.setNemesis(value);
       }
+    },
+    mages(): Mage[] {
+      return this.selectedExpansions.reduce((selectableMages, expansion) => {
+          return selectableMages.concat(mageOptions.get(expansion) || []);
+        }, [] as Mage[]
+      ).sort();
     }
   },
   methods: {
