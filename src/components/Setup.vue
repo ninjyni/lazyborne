@@ -8,6 +8,7 @@
       :multiple="true"
       :searchable="false"
       :close-on-select="false"
+      :show-labels="false"
       placeholder="Select expansions to use"
     ></multiselect>
 
@@ -17,6 +18,7 @@
       v-model="nemesisName"
       :options="nemeses"
       :searchable="false"
+      :show-labels="false"
        placeholder="Select nemesis"
     ></multiselect>
 
@@ -32,6 +34,7 @@
       :multiple="true"
       :searchable="false"
       :close-on-select="false"
+      :show-labels="false"
       placeholder="Select mages"
     ></multiselect>
 
