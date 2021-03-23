@@ -15,7 +15,7 @@ export default Vue.extend({
 
 <style lang="scss">
 .main-nav {
-  height: 50px;
+  min-height: 50px;
   display: flex;
 
   .top-panel-link {
