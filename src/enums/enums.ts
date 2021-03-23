@@ -107,7 +107,7 @@ export enum ExpansionSet {
 }
 
 // TODO naming, correct place for this?
-export const mageOptions= new Map([
+export const mageOptions = new Map([
     [ExpansionSet.CORE, [
         Mage.Adelheim,
         Mage.Brama,
@@ -127,5 +127,75 @@ export const mageOptions= new Map([
         Mage.Soskel,
         Mage.Talix,
         Mage.Taqren
+    ]]
+]);
+
+export const gemOptions = new Map([
+    [ExpansionSet.CORE, [
+        Gem.Vriswood_Amber,
+        Gem.Diamond_Cluster,
+        Gem.Burning_Opal,
+        Gem.Jade,
+        Gem.Clouded_Sapphire,
+        Gem.Searing_Ruby,
+        Gem.Sifters_Pearl
+    ]],
+    [ExpansionSet.THE_NEW_AGE, [
+        Gem.Resonant_Pearl,
+        Gem.Exogranite,
+        Gem.Lurking_Sionite,
+        Gem.Recurring_Jasper,
+        Gem.Energized_Rubidium,
+        Gem.Unrefined_Blaststone
+    ]]
+]);
+
+export const relicOptions = new Map([
+    [ExpansionSet.CORE, [
+        Relic.Blasting_Staff,
+        Relic.Focusing_Orb,
+        Relic.Mages_Talisman,
+        Relic.Unstable_Prism,
+        Relic.Flexing_Dagger,
+        Relic.Bottled_Vortex
+    ]],
+    [ExpansionSet.THE_NEW_AGE, [
+        Relic.Marble_Galaxy,
+        Relic.Galvanized_Bauble,
+        Relic.Caged_Fire,
+        Relic.Pain_Conduit,
+        Relic.Aether_Conduit,
+        Relic.Link_Conduit,
+        Relic.Well_of_Energy
+    ]]
+]);
+
+export const spellOptions = new Map([
+    [ExpansionSet.CORE, [
+        Spell.Amplify_Vision,
+        Spell.Dark_Fire,
+        Spell.Oblivion_Swell,
+        Spell.Wildfire_Whip,
+        Spell.Feral_Lighting,
+        Spell.Planar_Insight,
+        Spell.Ignite,
+        Spell.Chaos_Arc,
+        Spell.Consuming_Void,
+        Spell.Lava_Tendril,
+        Spell.Essence_Theft,
+        Spell.Arcane_Nexus,
+        Spell.Phoenix_Flame,
+        Spell.Spectral_Echo
+    ]],
+    [ExpansionSet.THE_NEW_AGE, [
+        Spell.Spirit_Lift,
+        Spell.Tethered_Darts,
+        Spell.Reverbating_Shock,
+        Spell.Force_Amplifier,
+        Spell.Fatal_Harmony,
+        Spell.Bouncing_Boom,
+        Spell.Deluge_of_Power,
+        Spell.Patterned_Strike,
+        Spell.Imbued_Smash
     ]]
 ]);

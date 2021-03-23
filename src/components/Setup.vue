@@ -65,7 +65,7 @@
 <script lang="ts">
 import Vue from "vue";
 import { mapMutations } from "vuex";
-import { ExpansionSet, Gem, Mage, mageOptions, Nemesis, Relic, Spell } from "../enums/enums";
+import { ExpansionSet, Gem, Mage, gemOptions, mageOptions, relicOptions, spellOptions, Nemesis, Relic, Spell } from "../enums/enums";
 import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
 import { shuffle } from "../helpers/array-helpers";
 
@@ -122,9 +122,20 @@ export default Vue.extend({
     },
     // TODO save in store, if needed during play
     selectRandomSupplyCards() {
-      this.gems = shuffle(Object.values(Gem)).slice(0, 3).sort();
-      this.relics = shuffle(Object.values(Relic)).slice(0, 2).sort();
-      this.spells = shuffle(Object.values(Spell)).slice(0, 4).sort();
+      const filteredGems = this.selectedExpansions.reduce((selectableGems, expansion) => {
+          return selectableGems.concat(gemOptions.get(expansion) || []);
+        }, [] as Gem[]);
+      this.gems = shuffle(filteredGems).slice(0, 3).sort();
+
+      const filteredRelics = this.selectedExpansions.reduce((selectableRelics, expansion) => {
+          return selectableRelics.concat(relicOptions.get(expansion) || []);
+        }, [] as Relic[]);
+      this.relics = shuffle(filteredRelics).slice(0, 2).sort();
+
+      const filteredSpells = this.selectedExpansions.reduce((selectableSpells, expansion) => {
+          return selectableSpells.concat(spellOptions.get(expansion) || []);
+        }, [] as Spell[]);
+      this.spells = shuffle(filteredSpells).slice(0, 4).sort();
     }
   }
 });
