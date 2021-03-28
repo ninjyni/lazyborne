@@ -185,7 +185,7 @@ export default Vue.extend({
   }
 
   // Override vue-multiselect styles
-  .multiselect__tag, .multiselect__option--highlight, .multiselect__option--highlight::after {
+  .multiselect__tag, .multiselect__option--highlight, .multiselect__option--highlight::after, .multiselect__tag-icon:hover {
     background: rgba(117, 2, 56, 0.8);
     color: lightgrey;
   }
