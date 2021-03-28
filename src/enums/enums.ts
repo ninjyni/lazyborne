@@ -130,6 +130,21 @@ export const mageOptions = new Map([
     ]]
 ]);
 
+export const nemesisOptions = new Map([
+    [ExpansionSet.CORE, [
+        Nemesis.Carapace_Queen,
+        Nemesis.Crooked_Mask,
+        Nemesis.Prince_of_Gluttons,
+        Nemesis.Rageborne
+    ]],
+    [ExpansionSet.THE_NEW_AGE, [
+        Nemesis.Fenrix,
+        Nemesis.Ageless_Walker,
+        Nemesis.Arachnos,
+        Nemesis.Maggoth
+    ]]
+]);
+
 export const gemOptions = new Map([
     [ExpansionSet.CORE, [
         Gem.Vriswood_Amber,

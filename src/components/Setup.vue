@@ -68,7 +68,7 @@
 <script lang="ts">
 import Vue from "vue";
 import { mapMutations } from "vuex";
-import { ExpansionSet, Gem, Mage, gemOptions, mageOptions, relicOptions, spellOptions, Nemesis, Relic, Spell } from "../enums/enums";
+import { ExpansionSet, Gem, Mage, gemOptions, mageOptions, nemesisOptions, relicOptions, spellOptions, Nemesis, Relic, Spell } from "../enums/enums";
 import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
 import { shuffle } from "../helpers/array-helpers";
 
@@ -76,7 +76,6 @@ export default Vue.extend({
   name: "Setup",
   data() {
     return {
-      nemeses: Object.values(Nemesis),
       gems: [] as Array<Gem>,
       relics: [] as Array<Relic>,
       spells: [] as Array<Spell>,
@@ -105,6 +104,12 @@ export default Vue.extend({
       return this.selectedExpansions.reduce((selectableMages, expansion) => {
           return selectableMages.concat(mageOptions.get(expansion) || []);
         }, [] as Mage[]
+      ).sort();
+    },
+    nemeses(): Nemesis[] {
+      return this.selectedExpansions.reduce((selectableNemeses, expansion) => {
+          return selectableNemeses.concat(nemesisOptions.get(expansion) || []);
+        }, [] as Nemesis[]
       ).sort();
     }
   },
