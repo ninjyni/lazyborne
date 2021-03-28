@@ -1,5 +1,22 @@
 <template>
   <div class="setup-container">
+    <h3>Number of players</h3>
+    <div class="number-of-players-selection">
+      <button
+        @click="numberOfPlayers -= 1"
+        :disabled="numberOfPlayers === 1"
+      >
+        &minus;
+      </button>
+      <span>{{ numberOfPlayers }}</span>
+      <button
+        @click="numberOfPlayers += 1"
+        :disabled="numberOfPlayers === 4"
+      >
+        &plus;
+      </button>
+    </div>
+
     <h3>Expansions</h3>
 
      <multiselect
@@ -69,7 +86,7 @@
 import Vue from "vue";
 import { mapMutations } from "vuex";
 import { ExpansionSet, Gem, Mage, gemOptions, mageOptions, nemesisOptions, relicOptions, spellOptions, Nemesis, Relic, Spell } from "../enums/enums";
-import { SELECT_MAGES, SELECT_NEMESIS } from "../store/index";
+import { SELECT_MAGES, SELECT_NEMESIS, SELECT_NUMBER_OF_PLAYERS } from "../store/index";
 import { shuffle } from "../helpers/array-helpers";
 
 export default Vue.extend({
@@ -100,6 +117,14 @@ export default Vue.extend({
         this.setNemesis(value);
       }
     },
+    numberOfPlayers: {
+      get() {
+        return this.$store.getters.SELECTED_NUMBER_OF_PLAYERS;
+      },
+      set (value) {
+        this.setNumberOfPlayers(value);
+      }
+    },
     mages(): Mage[] {
       return this.selectedExpansions.reduce((selectableMages, expansion) => {
           return selectableMages.concat(mageOptions.get(expansion) || []);
@@ -116,12 +141,12 @@ export default Vue.extend({
   methods: {
     ...mapMutations({
       setNemesis: SELECT_NEMESIS,
-      setMages: SELECT_MAGES
+      setMages: SELECT_MAGES,
+      setNumberOfPlayers: SELECT_NUMBER_OF_PLAYERS
     }),
-    // TODO enable selecting the number of mages, now hard-coded for two
     selectRandomMages() {
       const randomized = shuffle(this.mages);
-      this.setMages(randomized.slice(0, 2));
+      this.setMages(randomized.slice(0, this.numberOfPlayers));
     },
     selectRandomNemesis() {
       this.setNemesis(
@@ -196,6 +221,23 @@ export default Vue.extend({
 
   .multiselect__tag-icon::after {
     color: lightgrey;
+  }
+
+  .number-of-players-selection {
+    font-weight: bold;
+    font-size: 1.2em;
+
+    button {
+      background-color: #0f7173;
+      color: lightgrey;
+      border: none;
+      height: 2em;
+      padding: 0 0.9em 0;
+    }
+
+    span {
+      margin: 0 0.8em 0;
+    }
   }
 }
 </style>
