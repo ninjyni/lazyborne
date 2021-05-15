@@ -22,7 +22,7 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import AppModal from "../modals/AppModal.vue";
+import AppModal from "./AppModal.vue";
 
 export default defineComponent({
   name: "ListSelectModal",

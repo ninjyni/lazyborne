@@ -16,7 +16,7 @@
     "vue-multiselect": "^3.0.0-alpha.1",
     "vue-property-decorator": "^9.1.2",
     "vue-router": "^4.0.8",
-    "vuedraggable": "^2.23.2",
+    "vuedraggable": "^4.0.1",
     "vuex": "^4.0.0-beta.1"
   },
   "devDependencies": {

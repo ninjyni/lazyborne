@@ -4,14 +4,14 @@
       Reorder turns
     </template>
     <template #body>
-      <Draggable v-model="reorderedItems" class="reorder-items">
-        <div
-          v-for="(item, index) in reorderedItems"
-          :key="item + index"
-          class="reorder-item"
-        >
-          {{ item.name }}
-        </div>
+      <Draggable
+        v-model="reorderedItems"
+        item-key="index"
+        class="reorder-items"
+      >
+        <template #item="{element}">
+          <div class="reorder-item">{{ element.name }}</div>
+        </template>
       </Draggable>
     </template>
     <template #footer>
@@ -23,7 +23,7 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import Draggable from "vuedraggable";
-import AppModal from "../modals/AppModal.vue";
+import AppModal from "./AppModal.vue";
 
 export default defineComponent({
   name: "ReorderModal",

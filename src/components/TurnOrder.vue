@@ -101,9 +101,9 @@
 import { defineComponent } from "vue";
 import { mapGetters } from "vuex";
 import { PLAYERS, SELECTED_MAGES, SELECTED_NEMESIS } from "../store/index";
-import CardPositionModal from "../modals/CardPositionModal.vue";
-import ListSelectModal from "../modals/ListSelectModal.vue";
-import ReorderModal from "../modals/ReorderModal.vue";
+import CardPositionModal from "./modals/CardPositionModal.vue";
+import ListSelectModal from "./modals/ListSelectModal.vue";
+import ReorderModal from "./modals/ReorderModal.vue";
 import Player from "../model/Player";
 import { shuffle } from "../helpers/array-helpers";
 import { CardPosition, Mage } from "../enums/enums";

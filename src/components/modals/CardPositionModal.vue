@@ -39,8 +39,8 @@
 <script lang="ts">
 import { CardPosition } from "@/enums/enums";
 import { defineComponent } from "vue";
-import AppModal from "../modals/AppModal.vue";
-import Player from "../model/Player";
+import AppModal from "./AppModal.vue";
+import Player from "../../model/Player";
 
 export default defineComponent({
   name: "CardPositionModal",
