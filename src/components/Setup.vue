@@ -97,7 +97,7 @@ import {
   SELECT_NEMESIS,
   SELECT_NUMBER_OF_PLAYERS
 } from "../store/index";
-import { shuffle } from "../helpers/array-helpers";
+import { selectRandomItem } from "../helpers/array-helpers";
 
 export default defineComponent({
   name: "Setup",
@@ -157,13 +157,10 @@ export default defineComponent({
       setNumberOfPlayers: SELECT_NUMBER_OF_PLAYERS
     }),
     selectRandomMages() {
-      const randomized = shuffle(this.mages);
-      this.setMages(randomized.slice(0, this.numberOfPlayers));
+      this.setMages(selectRandomItem(this.mages, this.numberOfPlayers));
     },
     selectRandomNemesis() {
-      this.setNemesis(
-        this.nemeses[Math.floor(Math.random() * this.nemeses.length)]
-      );
+      this.setNemesis(selectRandomItem(this.nemeses)[0]);
     },
     // TODO save in store, if needed during play
     selectRandomSupplyCards() {
@@ -173,9 +170,7 @@ export default defineComponent({
         },
         [] as Gem[]
       );
-      this.gems = shuffle(filteredGems)
-        .slice(0, 3)
-        .sort();
+      this.gems = selectRandomItem(filteredGems, 3);
 
       const filteredRelics = this.selectedExpansions.reduce(
         (selectableRelics, expansion) => {
@@ -183,9 +178,7 @@ export default defineComponent({
         },
         [] as Relic[]
       );
-      this.relics = shuffle(filteredRelics)
-        .slice(0, 2)
-        .sort();
+      this.relics = selectRandomItem(filteredRelics, 2);
 
       const filteredSpells = this.selectedExpansions.reduce(
         (selectableSpells, expansion) => {
@@ -193,9 +186,7 @@ export default defineComponent({
         },
         [] as Spell[]
       );
-      this.spells = shuffle(filteredSpells)
-        .slice(0, 4)
-        .sort();
+      this.spells = selectRandomItem(filteredSpells, 4);
     }
   }
 });
