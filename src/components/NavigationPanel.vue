@@ -1,14 +1,16 @@
 <template>
   <div class="main-nav">
     <RouterLink class="top-panel-link" to="/setup">Setup</RouterLink>
-    <RouterLink class="top-panel-link" to="/turn-order">Turn order deck</RouterLink>
+    <RouterLink class="top-panel-link" to="/turn-order"
+      >Turn order deck</RouterLink
+    >
   </div>
 </template>
 
 <script lang="ts">
-import Vue from "vue";
+import { defineComponent } from "vue";
 
-export default Vue.extend({
+export default defineComponent({
   name: "NavigationPanel"
 });
 </script>

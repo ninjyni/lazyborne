@@ -21,10 +21,10 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
+import { defineComponent } from "vue";
 import AppModal from "../modals/AppModal.vue";
 
-export default Vue.extend({
+export default defineComponent({
   name: "ListSelectModal",
   components: {
     AppModal

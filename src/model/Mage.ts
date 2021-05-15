@@ -1,12 +1,11 @@
-import Player from './Player';
+import Player from "./Player";
 
 export default class Mage extends Player {
+  constructor(name: string) {
+    super(name);
+  }
 
-    constructor(name: string) {
-        super(name);
-    }
-
-    isMage(): boolean {
-        return true;
-    }
+  isMage(): boolean {
+    return true;
+  }
 }

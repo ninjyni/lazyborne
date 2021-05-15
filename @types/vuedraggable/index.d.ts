@@ -12,7 +12,7 @@ declare module "vuedraggable" {
     component: Vue;
     element: T;
   }
-  
+
   export interface Rectangle {
     top: number;
     right: number;
@@ -21,7 +21,7 @@ declare module "vuedraggable" {
     width: number;
     height: number;
   }
-  
+
   export interface MoveEvent<T> {
     originalEvent: DragEvent;
     dragged: Element;
@@ -35,8 +35,8 @@ declare module "vuedraggable" {
     willInsertAfter: boolean;
     isTrusted: boolean;
   }
-  
+
   const draggableComponent: ComponentOptions<Vue>;
-  
+
   export default draggableComponent;
 }

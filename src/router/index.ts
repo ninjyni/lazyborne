@@ -1,14 +1,11 @@
+import { createRouter, createWebHistory } from "vue-router";
+import TurnOrder from "../components/TurnOrder.vue";
+import Setup from "../components/Setup.vue";
 
-import Vue from "vue";
-import VueRouter from "vue-router";
-import TurnOrder from "../components/TurnOrder.vue"
-import Setup from "../components/Setup.vue"
-
-Vue.use(VueRouter);
 const routes = [
   {
-    path: '/',
-    redirect: '/setup'
+    path: "/",
+    redirect: "/setup"
   },
   {
     path: "/turn-order",
@@ -19,12 +16,12 @@ const routes = [
     path: "/setup",
     name: "setup",
     component: Setup
-  },
-]
+  }
+];
 
-const router = new VueRouter ({
-  mode: "history",
+const router = createRouter({
+  history: createWebHistory(),
   routes
-})
+});
 
-export default router
+export default router;

@@ -21,11 +21,11 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
+import { defineComponent } from "vue";
 import Draggable from "vuedraggable";
 import AppModal from "../modals/AppModal.vue";
 
-export default Vue.extend({
+export default defineComponent({
   name: "ReorderModal",
   components: {
     AppModal,

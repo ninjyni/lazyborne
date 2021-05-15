@@ -1,13 +1,16 @@
-import Vue from "vue";
+import { createApp } from "vue";
 import App from "./App.vue";
 import "./registerServiceWorker";
-import store from "./store";
-import router from "./router"
+import { store } from "./store";
+import router from "./router";
+import Multiselect from "vue-multiselect";
 
-Vue.config.productionTip = false;
+const app = createApp(App)
+  .use(router)
+  .use(store);
 
-new Vue({
-  router,
-  store,
-  render: h => h(App)
-}).$mount("#app");
+// TODO find out why local registration in Setup messes up component
+// and fix to avoid global registration
+app.component("multiselect", Multiselect);
+
+app.mount("#app");

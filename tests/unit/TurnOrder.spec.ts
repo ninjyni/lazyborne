@@ -25,7 +25,7 @@ describe("TurnOrder", () => {
       (wrapper.vm as any).peekNextTurn();
       expect((wrapper.vm as any).remainingTurns).toEqual(remaining);
     });
-  
+
     it("retains used turns", () => {
       const used = ["1", "N", "2"];
       wrapper.setData({ usedTurns: used });
@@ -33,7 +33,7 @@ describe("TurnOrder", () => {
       (wrapper.vm as any).peekNextTurn();
       expect((wrapper.vm as any).usedTurns).toEqual(used);
     });
-  
+
     it("initializes new round when used on last turn", () => {
       wrapper.setData({ usedTurns: ["1", "2", "1", "N", "2", "N"] });
       (wrapper.vm as any).peekNextTurn();

@@ -7,16 +7,25 @@
     <div id="used-turns">
       <span
         v-for="(player, index) in usedTurns"
-        :key="player + index" :hidden="index === usedTurns.length-1 && currentPlayer.name !== ''"
+        :key="player + index"
+        :hidden="index === usedTurns.length - 1 && currentPlayer.name !== ''"
         :class="{ 'nemesis-turn': player.isNemesis() }"
       >
         {{ player.name.charAt(0) }}
       </span>
     </div>
-    <div v-if="showNextTurn" class="turn-indicator next-turn" :class="{ 'nemesis-turn': nextPlayer.isNemesis() }">
+    <div
+      v-if="showNextTurn"
+      class="turn-indicator next-turn"
+      :class="{ 'nemesis-turn': nextPlayer.isNemesis() }"
+    >
       {{ nextPlayer.name }}
     </div>
-    <div v-else class="turn-indicator current-turn" :class="{ 'nemesis-turn': currentPlayer.isNemesis() }">
+    <div
+      v-else
+      class="turn-indicator current-turn"
+      :class="{ 'nemesis-turn': currentPlayer.isNemesis() }"
+    >
       {{ currentPlayer.name }}
     </div>
     <div class="secondary-actions">
@@ -30,11 +39,7 @@
       >
         Peek
       </button>
-      <button
-        class="btn"
-        :disabled="hasGameStarted"
-        @click="openReorderModal"
-      >
+      <button class="btn" :disabled="hasGameStarted" @click="openReorderModal">
         Reorder
       </button>
       <button
@@ -44,7 +49,7 @@
         :disabled="hasGameStarted || !currentPlayer.isNemesis()"
         @click="shuffleNemesisCardsToDeck"
       >
-          Sunder
+        Sunder
       </button>
       <button
         id="shuffle-mage-card"
@@ -52,7 +57,7 @@
         :disabled="hasGameStarted"
         @click="isShuffleMageCardToDeckModalOpen = true"
       >
-          Shuffle mage to deck
+        Shuffle mage to deck
       </button>
       <button
         v-if="showQuartzShard"
@@ -61,43 +66,49 @@
         :disabled="hasGameStarted"
         @click="isCardPositionModalOpen = true"
       >
-          Quartz Shard
+        Quartz Shard
       </button>
     </div>
-    <button class="next-turn-btn" @click="nextTurn" :disabled="!hasTurnChangeDelayPassed">Next turn</button>
+    <button
+      class="next-turn-btn"
+      @click="nextTurn"
+      :disabled="!hasTurnChangeDelayPassed"
+    >
+      Next turn
+    </button>
 
     <ListSelectModal
       v-if="isShuffleMageCardToDeckModalOpen"
       :items="getUsedMageTurns()"
       @close="shuffleMageCardToDeck"
-      />
+    />
 
     <ReorderModal
       v-if="isReorderModalOpen"
       :items="remainingTurns"
       @close="closeReorderModal"
-      />
+    />
 
     <CardPositionModal
       v-if="isCardPositionModalOpen"
       :player="nextPlayer"
       @close="moveTopPlayerCardToPosition"
-      />
+    />
   </div>
 </template>
 
 <script lang="ts">
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapGetters } from "vuex";
 import { PLAYERS, SELECTED_MAGES, SELECTED_NEMESIS } from "../store/index";
-import CardPositionModal from "../modals/CardPositionModal.vue"
-import ListSelectModal from "../modals/ListSelectModal.vue"
+import CardPositionModal from "../modals/CardPositionModal.vue";
+import ListSelectModal from "../modals/ListSelectModal.vue";
 import ReorderModal from "../modals/ReorderModal.vue";
 import Player from "../model/Player";
-import { shuffle } from "../helpers/array-helpers"
+import { shuffle } from "../helpers/array-helpers";
 import { CardPosition, Mage } from "../enums/enums";
 
-export default Vue.extend({
+export default defineComponent({
   name: "TurnOrder",
   components: {
     CardPositionModal,
@@ -118,12 +129,16 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapGetters({ selectedMages: SELECTED_MAGES, nemesisName: SELECTED_NEMESIS, players: PLAYERS }),
+    ...mapGetters({
+      selectedMages: SELECTED_MAGES,
+      nemesisName: SELECTED_NEMESIS,
+      players: PLAYERS
+    }),
     hasGameStarted(): boolean {
       return this.remainingTurns.length === 0 && this.usedTurns.length === 0;
     },
     nextPlayer(): Player {
-       if (!this.remainingTurns.length) {
+      if (!this.remainingTurns.length) {
         this.startNewRound();
       }
       return this.remainingTurns[0];
@@ -135,7 +150,7 @@ export default Vue.extend({
   methods: {
     nextTurn(): void {
       this.hasTurnChangeDelayPassed = false;
-      setTimeout(() => this.hasTurnChangeDelayPassed = true, 2000);
+      setTimeout(() => (this.hasTurnChangeDelayPassed = true), 2000);
       if (this.remainingTurns.length === 0) {
         this.startNewRound();
       }
@@ -155,11 +170,14 @@ export default Vue.extend({
     getUsedMageTurns(): Player[] {
       const usedMageTurns = this.usedTurns.filter(player => player.isMage());
       // Return unique values
-      return usedMageTurns.filter((mage, index) => usedMageTurns.findIndex(obj => obj.name === mage.name) === index);
+      return usedMageTurns.filter(
+        (mage, index) =>
+          usedMageTurns.findIndex(obj => obj.name === mage.name) === index
+      );
     },
     shuffleMageCardToDeck(selected: Player) {
-        this.remainingTurns = shuffle(this.remainingTurns.concat(selected));
-        this.isShuffleMageCardToDeckModalOpen = false;
+      this.remainingTurns = shuffle(this.remainingTurns.concat(selected));
+      this.isShuffleMageCardToDeckModalOpen = false;
     },
     shuffleNemesisCardsToDeck() {
       const usedNs = this.usedTurns.filter(i => i.isNemesis());

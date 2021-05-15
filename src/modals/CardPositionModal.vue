@@ -38,11 +38,11 @@
 
 <script lang="ts">
 import { CardPosition } from "@/enums/enums";
-import Vue from "vue";
+import { defineComponent } from "vue";
 import AppModal from "../modals/AppModal.vue";
 import Player from "../model/Player";
 
-export default Vue.extend({
+export default defineComponent({
   name: "CardPositionModal",
   components: {
     AppModal

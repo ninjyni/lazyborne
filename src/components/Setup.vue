@@ -2,24 +2,18 @@
   <div class="setup-container">
     <h3>Number of players</h3>
     <div class="number-of-players-selection">
-      <button
-        @click="numberOfPlayers -= 1"
-        :disabled="numberOfPlayers === 1"
-      >
+      <button @click="numberOfPlayers -= 1" :disabled="numberOfPlayers === 1">
         &minus;
       </button>
       <span>{{ numberOfPlayers }}</span>
-      <button
-        @click="numberOfPlayers += 1"
-        :disabled="numberOfPlayers === 4"
-      >
+      <button @click="numberOfPlayers += 1" :disabled="numberOfPlayers === 4">
         &plus;
       </button>
     </div>
 
     <h3>Expansions</h3>
 
-     <multiselect
+    <multiselect
       v-model="selectedExpansions"
       :options="expansions"
       :multiple="true"
@@ -36,7 +30,7 @@
       :options="nemeses"
       :searchable="false"
       :show-labels="false"
-       placeholder="Select nemesis"
+      placeholder="Select nemesis"
     ></multiselect>
 
     <button class="randomize-btn" @click="selectRandomNemesis">
@@ -83,13 +77,29 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
+import { defineComponent } from "vue";
 import { mapMutations } from "vuex";
-import { ExpansionSet, Gem, Mage, gemOptions, mageOptions, nemesisOptions, relicOptions, spellOptions, Nemesis, Relic, Spell } from "../enums/enums";
-import { SELECT_MAGES, SELECT_NEMESIS, SELECT_NUMBER_OF_PLAYERS } from "../store/index";
+import {
+  ExpansionSet,
+  Gem,
+  Mage,
+  gemOptions,
+  mageOptions,
+  nemesisOptions,
+  relicOptions,
+  spellOptions,
+  Nemesis,
+  Relic,
+  Spell
+} from "../enums/enums";
+import {
+  SELECT_MAGES,
+  SELECT_NEMESIS,
+  SELECT_NUMBER_OF_PLAYERS
+} from "../store/index";
 import { shuffle } from "../helpers/array-helpers";
 
-export default Vue.extend({
+export default defineComponent({
   name: "Setup",
   data() {
     return {
@@ -102,10 +112,10 @@ export default Vue.extend({
   },
   computed: {
     selectedMages: {
-      get () {
+      get() {
         return this.$store.getters.SELECTED_MAGES;
       },
-      set (value) {
+      set(value) {
         this.setMages(value);
       }
     },
@@ -113,7 +123,7 @@ export default Vue.extend({
       get() {
         return this.$store.getters.SELECTED_NEMESIS;
       },
-      set (value) {
+      set(value) {
         this.setNemesis(value);
       }
     },
@@ -121,21 +131,23 @@ export default Vue.extend({
       get() {
         return this.$store.getters.SELECTED_NUMBER_OF_PLAYERS;
       },
-      set (value) {
+      set(value) {
         this.setNumberOfPlayers(value);
       }
     },
     mages(): Mage[] {
-      return this.selectedExpansions.reduce((selectableMages, expansion) => {
+      return this.selectedExpansions
+        .reduce((selectableMages, expansion) => {
           return selectableMages.concat(mageOptions.get(expansion) || []);
-        }, [] as Mage[]
-      ).sort();
+        }, [] as Mage[])
+        .sort();
     },
     nemeses(): Nemesis[] {
-      return this.selectedExpansions.reduce((selectableNemeses, expansion) => {
+      return this.selectedExpansions
+        .reduce((selectableNemeses, expansion) => {
           return selectableNemeses.concat(nemesisOptions.get(expansion) || []);
-        }, [] as Nemesis[]
-      ).sort();
+        }, [] as Nemesis[])
+        .sort();
     }
   },
   methods: {
@@ -155,26 +167,41 @@ export default Vue.extend({
     },
     // TODO save in store, if needed during play
     selectRandomSupplyCards() {
-      const filteredGems = this.selectedExpansions.reduce((selectableGems, expansion) => {
+      const filteredGems = this.selectedExpansions.reduce(
+        (selectableGems, expansion) => {
           return selectableGems.concat(gemOptions.get(expansion) || []);
-        }, [] as Gem[]);
-      this.gems = shuffle(filteredGems).slice(0, 3).sort();
+        },
+        [] as Gem[]
+      );
+      this.gems = shuffle(filteredGems)
+        .slice(0, 3)
+        .sort();
 
-      const filteredRelics = this.selectedExpansions.reduce((selectableRelics, expansion) => {
+      const filteredRelics = this.selectedExpansions.reduce(
+        (selectableRelics, expansion) => {
           return selectableRelics.concat(relicOptions.get(expansion) || []);
-        }, [] as Relic[]);
-      this.relics = shuffle(filteredRelics).slice(0, 2).sort();
+        },
+        [] as Relic[]
+      );
+      this.relics = shuffle(filteredRelics)
+        .slice(0, 2)
+        .sort();
 
-      const filteredSpells = this.selectedExpansions.reduce((selectableSpells, expansion) => {
+      const filteredSpells = this.selectedExpansions.reduce(
+        (selectableSpells, expansion) => {
           return selectableSpells.concat(spellOptions.get(expansion) || []);
-        }, [] as Spell[]);
-      this.spells = shuffle(filteredSpells).slice(0, 4).sort();
+        },
+        [] as Spell[]
+      );
+      this.spells = shuffle(filteredSpells)
+        .slice(0, 4)
+        .sort();
     }
   }
 });
 </script>
 
-<style src="vue-multiselect/dist/vue-multiselect.min.css"></style>
+<style src="vue-multiselect/dist/vue-multiselect.css"></style>
 
 <style lang="scss">
 .setup-container {
@@ -210,7 +237,10 @@ export default Vue.extend({
   }
 
   // Override vue-multiselect styles
-  .multiselect__tag, .multiselect__option--highlight, .multiselect__option--highlight::after, .multiselect__tag-icon:hover {
+  .multiselect__tag,
+  .multiselect__option--highlight,
+  .multiselect__option--highlight::after,
+  .multiselect__tag-icon:hover {
     background: rgba(117, 2, 56, 0.8);
     color: lightgrey;
   }

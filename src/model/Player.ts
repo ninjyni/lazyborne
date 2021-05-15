@@ -1,27 +1,27 @@
 export default class Player {
-    private _name?: string;
+  private _name?: string;
 
-    static empty(): Player {
-        return new Player("");
-    }
+  static empty(): Player {
+    return new Player("");
+  }
 
-    constructor(name: string) {
-        this._name = name;
-    }
+  constructor(name: string) {
+    this._name = name;
+  }
 
-    get name(): string {
-        return this._name || "";
-    }
+  get name(): string {
+    return this._name || "";
+  }
 
-    set name(name: string) {
-        this._name = name;
-    }
+  set name(name: string) {
+    this._name = name;
+  }
 
-    isNemesis(): boolean {
-        return false;
-    }
+  isNemesis(): boolean {
+    return false;
+  }
 
-    isMage(): boolean {
-        return false;
-    }
+  isMage(): boolean {
+    return false;
+  }
 }

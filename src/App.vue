@@ -6,20 +6,15 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Multiselect from "vue-multiselect";
+import { defineComponent } from "vue";
 import NavigationPanel from "./components/NavigationPanel.vue";
 
-export default Vue.extend({
+export default defineComponent({
   name: "App",
   components: {
     NavigationPanel
   }
 });
-
-// TODO find out why local registration in Setup messes up component
-// and fix to avoid global registration
-Vue.component("multiselect", Multiselect);
 </script>
 
 <style lang="scss">
