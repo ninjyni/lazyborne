@@ -17,7 +17,13 @@ export const store = createStore<State>({
     nemesis: "",
     players: [],
     mages: [],
-    numberOfPlayers: 2
+    numberOfPlayers: 2,
+    expedition: {
+      battle: 1,
+      mages: [],
+      supplyCards: [],
+      banishedSupplyCards: []
+    }
   },
   mutations: {
     [SELECT_NEMESIS](state, payload) {

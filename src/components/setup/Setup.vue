@@ -61,17 +61,17 @@
 
     <h4 v-if="gems.length">Gems</h4>
     <ul>
-      <li v-for="gem in gems" :key="gem">{{ gem }}</li>
+      <li v-for="gem in gems" :key="gem">{{ gem.name }}</li>
     </ul>
 
     <h4 v-if="relics.length">Relics</h4>
     <ul>
-      <li v-for="relic in relics" :key="relic">{{ relic }}</li>
+      <li v-for="relic in relics" :key="relic">{{ relic.name }}</li>
     </ul>
 
     <h4 v-if="spells.length">Spells</h4>
     <ul>
-      <li v-for="spell in spells" :key="spell">{{ spell }}</li>
+      <li v-for="spell in spells" :key="spell">{{ spell.name }}</li>
     </ul>
   </div>
 </template>
@@ -79,21 +79,12 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { mapMutations } from "vuex";
-import {
-  ExpansionSet,
-  Gem,
-  Mage,
-  gemOptions,
-  mageOptions,
-  nemesisOptions,
-  relicOptions,
-  spellOptions,
-  Nemesis,
-  Relic,
-  Spell
-} from "../../enums/enums";
+import { ExpansionSet, Gem, Mage, mageOptions, nemesisOptions, Nemesis, Relic, Spell } from "../../enums/enums";
 import { SELECT_MAGES, SELECT_NEMESIS, SELECT_NUMBER_OF_PLAYERS } from "../../store/index";
 import { selectByExpansionSet, selectRandomItem } from "../../helpers/array-helpers";
+import gemOptions from "@/assets/gems.json";
+import relicOptions from "@/assets/relics.json";
+import spellOptions from "@/assets/spells.json";
 
 export default defineComponent({
   name: "Setup",
@@ -152,13 +143,13 @@ export default defineComponent({
     },
     // TODO save in store, if needed during play
     selectRandomSupplyCards() {
-      const filteredGems = selectByExpansionSet(this.selectedExpansions, gemOptions);
+      const filteredGems = gemOptions.data.filter((gem: any) => this.selectedExpansions.includes(gem.expansion));
       this.gems = selectRandomItem(filteredGems, 3);
 
-      const filteredRelics = selectByExpansionSet(this.selectedExpansions, relicOptions);
-      this.relics = selectRandomItem(filteredRelics, 2);
+      const filteredRelics = relicOptions.data.filter((relic: any) => this.selectedExpansions.includes(relic.expansion));
+      this.relics = selectRandomItem(filteredRelics, 3);
 
-      const filteredSpells = selectByExpansionSet(this.selectedExpansions, spellOptions);
+      const filteredSpells = spellOptions.data.filter((spell: any) => this.selectedExpansions.includes(spell.expansion));
       this.spells = selectRandomItem(filteredSpells, 4);
     }
   }
