@@ -132,18 +132,10 @@ export default defineComponent({
       }
     },
     mages(): Mage[] {
-      return this.selectedExpansions
-        .reduce((selectableMages, expansion) => {
-          return selectableMages.concat(mageOptions.get(expansion) || []);
-        }, [] as Mage[])
-        .sort();
+      return selectByExpansionSet(this.selectedExpansions, mageOptions);
     },
     nemeses(): Nemesis[] {
-      return this.selectedExpansions
-        .reduce((selectableNemeses, expansion) => {
-          return selectableNemeses.concat(nemesisOptions.get(expansion) || []);
-        }, [] as Nemesis[])
-        .sort();
+      return selectByExpansionSet(this.selectedExpansions, nemesisOptions);
     }
   },
   methods: {
@@ -160,28 +152,13 @@ export default defineComponent({
     },
     // TODO save in store, if needed during play
     selectRandomSupplyCards() {
-      const filteredGems = this.selectedExpansions.reduce(
-        (selectableGems, expansion) => {
-          return selectableGems.concat(gemOptions.get(expansion) || []);
-        },
-        [] as Gem[]
-      );
+      const filteredGems = selectByExpansionSet(this.selectedExpansions, gemOptions);
       this.gems = selectRandomItem(filteredGems, 3);
 
-      const filteredRelics = this.selectedExpansions.reduce(
-        (selectableRelics, expansion) => {
-          return selectableRelics.concat(relicOptions.get(expansion) || []);
-        },
-        [] as Relic[]
-      );
+      const filteredRelics = selectByExpansionSet(this.selectedExpansions, relicOptions);
       this.relics = selectRandomItem(filteredRelics, 2);
 
-      const filteredSpells = this.selectedExpansions.reduce(
-        (selectableSpells, expansion) => {
-          return selectableSpells.concat(spellOptions.get(expansion) || []);
-        },
-        [] as Spell[]
-      );
+      const filteredSpells = selectByExpansionSet(this.selectedExpansions, spellOptions);
       this.spells = selectRandomItem(filteredSpells, 4);
     }
   }
