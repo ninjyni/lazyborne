@@ -42,21 +42,15 @@ export const store = createStore<State>({
       return state.numberOfPlayers;
     },
     [PLAYERS]: state => {
-      const nemeses = new Array(2).fill(
-        new Nemesis(state.nemesis || "Nemesis")
-      );
+      const nemeses = new Array(2).fill(new Nemesis(state.nemesis || "Nemesis"));
 
       const mages = state.mages.length
         ? state.mages
-        : [...Array(state.numberOfPlayers).keys()].map(index =>
-            (index + 1).toString()
-          );
+        : [...Array(state.numberOfPlayers).keys()].map(index => (index + 1).toString());
 
       switch (mages.length) {
         case 1:
-          return new Array(3)
-            .fill(new Mage(mages[0] === "1" ? "Player" : state.mages[0]))
-            .concat(nemeses);
+          return new Array(3).fill(new Mage(mages[0] === "1" ? "Player" : state.mages[0])).concat(nemeses);
         case 2:
           return mages
             .map(name => new Mage(name))
