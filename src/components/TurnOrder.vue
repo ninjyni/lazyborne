@@ -170,10 +170,7 @@ export default defineComponent({
     getUsedMageTurns(): Player[] {
       const usedMageTurns = this.usedTurns.filter(player => player.isMage());
       // Return unique values
-      return usedMageTurns.filter(
-        (mage, index) =>
-          usedMageTurns.findIndex(obj => obj.name === mage.name) === index
-      );
+      return usedMageTurns.filter((mage, index) => usedMageTurns.findIndex(obj => obj.name === mage.name) === index);
     },
     shuffleMageCardToDeck(selected: Player) {
       this.remainingTurns = shuffle(this.remainingTurns.concat(selected));

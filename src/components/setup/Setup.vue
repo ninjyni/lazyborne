@@ -92,12 +92,8 @@ import {
   Relic,
   Spell
 } from "../../enums/enums";
-import {
-  SELECT_MAGES,
-  SELECT_NEMESIS,
-  SELECT_NUMBER_OF_PLAYERS
-} from "../../store/index";
-import { selectRandomItem } from "../../helpers/array-helpers";
+import { SELECT_MAGES, SELECT_NEMESIS, SELECT_NUMBER_OF_PLAYERS } from "../../store/index";
+import { selectByExpansionSet, selectRandomItem } from "../../helpers/array-helpers";
 
 export default defineComponent({
   name: "Setup",

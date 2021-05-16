@@ -8,6 +8,16 @@ module.exports = {
     "@vue/typescript"
   ],
 
+  rules: {
+    'prettier/prettier': [
+      'warn',
+      {
+        trailingComma: 'none',
+        printWidth: 120
+      }
+    ]
+  },
+
   parserOptions: {
     parser: "@typescript-eslint/parser"
   }
