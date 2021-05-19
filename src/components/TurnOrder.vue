@@ -2,7 +2,7 @@
   <div id="turns-container">
     <div class="header-row">
       <a class="restart-icon" @click="restartGame">&#8634;</a>
-      <h3 class="nemesis-name">{{ nemesisName }}</h3>
+      <h3 class="nemesis-name">{{ selectedNemesis?.name }}</h3>
     </div>
     <div id="used-turns">
       <span
@@ -14,15 +14,13 @@
         {{ player.name.charAt(0) }}
       </span>
     </div>
-    <div
-      v-if="showNextTurn"
+    <div v-if="showNextTurn"
       class="turn-indicator next-turn"
       :class="{ 'nemesis-turn': nextPlayer.isNemesis() }"
     >
       {{ nextPlayer.name }}
     </div>
-    <div
-      v-else
+    <div v-else
       class="turn-indicator current-turn"
       :class="{ 'nemesis-turn': currentPlayer.isNemesis() }"
     >
@@ -131,7 +129,7 @@ export default defineComponent({
   computed: {
     ...mapGetters({
       selectedMages: SELECTED_MAGES,
-      nemesisName: SELECTED_NEMESIS,
+      selectedNemesis: SELECTED_NEMESIS,
       players: PLAYERS
     }),
     hasGameStarted(): boolean {

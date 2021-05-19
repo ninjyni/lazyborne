@@ -13,11 +13,11 @@
 
     <h3>Expansions</h3>
 
+    <!-- Needed to remove searchable=false, see https://github.com/SuadeLabs/vue3-multiselect/issues/4 -->
     <multiselect
       v-model="selectedExpansions"
       :options="expansions"
       :multiple="true"
-      :searchable="false"
       :close-on-select="false"
       :show-labels="false"
       placeholder="Select expansions to use"
@@ -26,8 +26,10 @@
     <h3>Nemesis</h3>
 
     <multiselect
-      v-model="nemesisName"
+      v-model="selectedNemesis"
       :options="nemeses"
+      track-by="name"
+      label="name"
       :searchable="false"
       :show-labels="false"
       placeholder="Select nemesis"
@@ -42,6 +44,8 @@
     <multiselect
       v-model="selectedMages"
       :options="mages"
+      track-by="name"
+      label="name"
       :multiple="true"
       :searchable="false"
       :close-on-select="false"
@@ -61,17 +65,17 @@
 
     <h4 v-if="gems.length">Gems</h4>
     <ul>
-      <li v-for="gem in gems" :key="gem">{{ gem.name }}</li>
+      <li v-for="gem in gems" :key="gem.name">{{ gem.name }}</li>
     </ul>
 
     <h4 v-if="relics.length">Relics</h4>
     <ul>
-      <li v-for="relic in relics" :key="relic">{{ relic.name }}</li>
+      <li v-for="relic in relics" :key="relic.name">{{ relic.name }}</li>
     </ul>
 
     <h4 v-if="spells.length">Spells</h4>
     <ul>
-      <li v-for="spell in spells" :key="spell">{{ spell.name }}</li>
+      <li v-for="spell in spells" :key="spell.name">{{ spell.name }}</li>
     </ul>
   </div>
 </template>
@@ -79,25 +83,33 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { mapMutations } from "vuex";
-import { ExpansionSet, Gem, Mage, mageOptions, nemesisOptions, Nemesis, Relic, Spell } from "../../enums/enums";
-import { SELECT_MAGES, SELECT_NEMESIS, SELECT_NUMBER_OF_PLAYERS } from "../../store/index";
-import { selectByExpansionSet, selectRandomItem } from "../../helpers/array-helpers";
-import gemOptions from "@/assets/gems.json";
-import relicOptions from "@/assets/relics.json";
-import spellOptions from "@/assets/spells.json";
+import Card from "@/model/Card";
+import Mage from "@/model/Mage";
+import Nemesis from "@/model/Nemesis";
+import { SELECT_EXPANSIONS, SELECT_MAGES, SELECT_NEMESIS, SELECT_NUMBER_OF_PLAYERS } from "../../store/index";
+import { selectRandomItem } from "../../helpers/array-helpers";
+import { getGems, getMages, getNemeses, getRelics, getSpells } from "../../data";
+import { ExpansionSet } from "@/enums/enums";
 
 export default defineComponent({
   name: "Setup",
   data() {
     return {
-      gems: [] as Array<Gem>,
-      relics: [] as Array<Relic>,
-      spells: [] as Array<Spell>,
-      expansions: Object.values(ExpansionSet),
-      selectedExpansions: Object.values(ExpansionSet)
+      gems: [] as Array<Card>,
+      relics: [] as Array<Card>,
+      spells: [] as Array<Card>,
+      expansions: Object.values(ExpansionSet)
     };
   },
   computed: {
+    selectedExpansions: {
+      get() {
+        return this.$store.getters.SELECTED_EXPANSIONS;
+      },
+      set(value) {
+        this.setExpansions(value);
+      }
+    },
     selectedMages: {
       get() {
         return this.$store.getters.SELECTED_MAGES;
@@ -106,7 +118,7 @@ export default defineComponent({
         this.setMages(value);
       }
     },
-    nemesisName: {
+    selectedNemesis: {
       get() {
         return this.$store.getters.SELECTED_NEMESIS;
       },
@@ -123,14 +135,19 @@ export default defineComponent({
       }
     },
     mages(): Mage[] {
-      return selectByExpansionSet(this.selectedExpansions, mageOptions);
+      return getMages()
+        .filter((mage: Mage) => this.selectedExpansions.includes(mage.expansion))
+        .sort((a, b) => a.name?.localeCompare(b.name));
     },
     nemeses(): Nemesis[] {
-      return selectByExpansionSet(this.selectedExpansions, nemesisOptions);
+      return getNemeses()
+        .filter((nemesis: Nemesis) => this.selectedExpansions.includes(nemesis.expansion))
+        .sort((a, b) => a.name?.localeCompare(b.name));
     }
   },
   methods: {
     ...mapMutations({
+      setExpansions: SELECT_EXPANSIONS,
       setNemesis: SELECT_NEMESIS,
       setMages: SELECT_MAGES,
       setNumberOfPlayers: SELECT_NUMBER_OF_PLAYERS
@@ -141,15 +158,14 @@ export default defineComponent({
     selectRandomNemesis() {
       this.setNemesis(selectRandomItem(this.nemeses)[0]);
     },
-    // TODO save in store, if needed during play
     selectRandomSupplyCards() {
-      const filteredGems = gemOptions.data.filter((gem: any) => this.selectedExpansions.includes(gem.expansion));
+      const filteredGems = getGems().filter((gem: Card) => this.selectedExpansions.includes(gem.expansion));
       this.gems = selectRandomItem(filteredGems, 3);
 
-      const filteredRelics = relicOptions.data.filter((relic: any) => this.selectedExpansions.includes(relic.expansion));
+      const filteredRelics = getRelics().filter((relic: Card) => this.selectedExpansions.includes(relic.expansion));
       this.relics = selectRandomItem(filteredRelics, 3);
 
-      const filteredSpells = spellOptions.data.filter((spell: any) => this.selectedExpansions.includes(spell.expansion));
+      const filteredSpells = getSpells().filter((spell: Card) => this.selectedExpansions.includes(spell.expansion));
       this.spells = selectRandomItem(filteredSpells, 4);
     }
   }

@@ -3,10 +3,13 @@ import Nemesis from "../model/Nemesis";
 
 import { createStore } from "vuex";
 import { State } from "vue";
+import { ExpansionSet } from "@/enums/enums";
 
+export const SELECT_EXPANSIONS = "SELECT_EXPANSIONS";
 export const SELECT_NEMESIS = "SELECT_NEMESIS";
 export const SELECT_MAGES = "SELECT_MAGES";
 export const SELECT_NUMBER_OF_PLAYERS = "SELECT_NUMBER_OF_PLAYERS";
+export const SELECTED_EXPANSIONS = "SELECTED_EXPANSIONS";
 export const SELECTED_NEMESIS = "SELECTED_NEMESIS";
 export const SELECTED_MAGES = "SELECTED_MAGES";
 export const SELECTED_NUMBER_OF_PLAYERS = "SELECTED_NUMBER_OF_PLAYERS";
@@ -14,7 +17,8 @@ export const PLAYERS = "PLAYERS";
 
 export const store = createStore<State>({
   state: {
-    nemesis: "",
+    expansions: Object.values(ExpansionSet),
+    nemesis: undefined,
     players: [],
     mages: [],
     numberOfPlayers: 2,
@@ -26,6 +30,9 @@ export const store = createStore<State>({
     }
   },
   mutations: {
+    [SELECT_EXPANSIONS](state, payload) {
+      state.expansions = payload;
+    },
     [SELECT_NEMESIS](state, payload) {
       state.nemesis = payload;
     },
@@ -38,6 +45,9 @@ export const store = createStore<State>({
   },
   actions: {},
   getters: {
+    [SELECTED_EXPANSIONS]: state => {
+      return state.expansions;
+    },
     [SELECTED_MAGES]: state => {
       return state.mages;
     },
@@ -48,27 +58,21 @@ export const store = createStore<State>({
       return state.numberOfPlayers;
     },
     [PLAYERS]: state => {
-      const nemeses = new Array(2).fill(new Nemesis(state.nemesis || "Nemesis"));
+      const nemeses = new Array(2).fill(state.nemesis || new Nemesis({ name: "Nemesis" }));
 
       const mages = state.mages.length
         ? state.mages
-        : [...Array(state.numberOfPlayers).keys()].map(index => (index + 1).toString());
+        : [...Array(state.numberOfPlayers).keys()].map(index => new Mage({ name: (index + 1).toString() }));
 
       switch (mages.length) {
         case 1:
-          return new Array(3).fill(new Mage(mages[0] === "1" ? "Player" : state.mages[0])).concat(nemeses);
+          return new Array(3).fill(state.mages[0]).concat(nemeses);
         case 2:
-          return mages
-            .map(name => new Mage(name))
-            .concat(mages.map(name => new Mage(name)))
-            .concat(nemeses);
+          return mages.concat(mages).concat(nemeses);
         case 3:
-          return mages
-            .map(name => new Mage(name))
-            .concat(new Mage("Wild"))
-            .concat(nemeses);
+          return mages.concat(new Mage({ name: "Wild" })).concat(nemeses);
         case 4:
-          return mages.map(name => new Mage(name)).concat(nemeses);
+          return mages.concat(nemeses);
         default:
           throw new Error("Unapplicable number of players selected.");
       }

@@ -1,22 +1,17 @@
 import { ComponentCustomProperties } from "vue";
 import { Store } from "vuex";
-import { Mage } from "./enums/enums";
+import { Mage } from "@/model/Mage";
+import { Nemesis } from "@/model/Nemesis";
+import { Player } from "@/model/Player";
 
 declare module "@vue/runtime-core" {
   interface State {
-    nemesis: string;
+    expansions: string[];
+    nemesis: Nemesis;
     players: Player[];
-    mages: string[];
+    mages: Mage[];
     numberOfPlayers: number;
     expedition: Expedition;
-  }
-
-  //TODO move somewehere more appropriate?
-  interface Expedition {
-    battle: number;
-    mages: Mage[];
-    supplyCards: string[];
-    banishedSupplyCards: string[];
   }
 
   interface ComponentCustomProperties {
