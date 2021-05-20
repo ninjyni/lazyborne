@@ -23,6 +23,7 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
+import { PropType } from "vue";
 import Card from "@/model/Card";
 import { selectRandomItem } from "../../helpers/array-helpers";
 import { getGems, getRelics, getSpells } from "../../data";
@@ -31,8 +32,20 @@ export default defineComponent({
   name: "SupplyCardRandomizer",
   props: {
     selectedExpansions: {
-      type: Array,
+      type: Array as PropType<Array<string>>,
       required: true
+    },
+    selectableGems: {
+      type: Array as PropType<Array<Card>>,
+      default: getGems()
+    },
+    selectableRelics: {
+      type: Array as PropType<Array<Card>>,
+      default: getRelics()
+    },
+    selectableSpells: {
+      type: Array as PropType<Array<Card>>,
+      default: getSpells()
     }
   },
   data() {
@@ -45,13 +58,18 @@ export default defineComponent({
   computed: {},
   methods: {
     selectRandomSupplyCards() {
-      const filteredGems = getGems().filter((gem: Card) => this.selectedExpansions.includes(gem.expansion));
+      const filteredGems = this.selectableGems.filter((gem: Card) =>
+        this.selectedExpansions.includes(gem.expansion));
       this.gems = selectRandomItem(filteredGems, 3);
 
-      const filteredRelics = getRelics().filter((relic: Card) => this.selectedExpansions.includes(relic.expansion));
+      const filteredRelics = this.selectableRelics.filter((relic: Card) =>
+        this.selectedExpansions.includes(relic.expansion)
+      );
       this.relics = selectRandomItem(filteredRelics, 3);
 
-      const filteredSpells = getSpells().filter((spell: Card) => this.selectedExpansions.includes(spell.expansion));
+      const filteredSpells = this.selectableSpells.filter((spell: Card) =>
+        this.selectedExpansions.includes(spell.expansion)
+      );
       this.spells = selectRandomItem(filteredSpells, 4);
     }
   }

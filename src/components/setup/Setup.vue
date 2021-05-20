@@ -1,27 +1,8 @@
 <template>
   <div class="setup-container">
-    <h3>Number of players</h3>
-    <div class="number-of-players-selection">
-      <button @click="numberOfPlayers -= 1" :disabled="numberOfPlayers === 1">
-        &minus;
-      </button>
-      <span>{{ numberOfPlayers }}</span>
-      <button @click="numberOfPlayers += 1" :disabled="numberOfPlayers === 4">
-        &plus;
-      </button>
-    </div>
+    <PlayerCountSelector></PlayerCountSelector>
 
-    <h3>Expansions</h3>
-
-    <!-- Needed to remove searchable=false, see https://github.com/SuadeLabs/vue3-multiselect/issues/4 -->
-    <multiselect
-      v-model="selectedExpansions"
-      :options="expansions"
-      :multiple="true"
-      :close-on-select="false"
-      :show-labels="false"
-      placeholder="Select expansions to use"
-    ></multiselect>
+    <ExpansionSelector></ExpansionSelector>
 
     <h3>Nemesis</h3>
 
@@ -64,32 +45,28 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { mapMutations } from "vuex";
+import ExpansionSelector from "./ExpansionSelector.vue";
+import PlayerCountSelector from "./PlayerCountSelector.vue";
 import SupplyCardRandomizer from "./SupplyCardRandomizer.vue";
 import Mage from "@/model/Mage";
 import Nemesis from "@/model/Nemesis";
-import { SELECT_EXPANSIONS, SELECT_MAGES, SELECT_NEMESIS, SELECT_NUMBER_OF_PLAYERS } from "../../store/index";
+import { SELECT_MAGES, SELECT_NEMESIS } from "../../store/index";
 import { selectRandomItem } from "../../helpers/array-helpers";
 import { getMages, getNemeses } from "../../data";
-import { ExpansionSet } from "@/enums/enums";
 
 export default defineComponent({
   name: "Setup",
   components: {
+    ExpansionSelector,
+    PlayerCountSelector,
     SupplyCardRandomizer
   },
-  data() {
-    return {
-      expansions: Object.values(ExpansionSet)
-    };
-  },
   computed: {
-    selectedExpansions: {
-      get() {
-        return this.$store.getters.SELECTED_EXPANSIONS;
-      },
-      set(value) {
-        this.setExpansions(value);
-      }
+    selectedExpansions(): string[] {
+      return this.$store.getters.SELECTED_EXPANSIONS;
+    },
+    numberOfPlayers() {
+      return this.$store.getters.SELECTED_NUMBER_OF_PLAYERS;
     },
     selectedMages: {
       get() {
@@ -107,14 +84,6 @@ export default defineComponent({
         this.setNemesis(value);
       }
     },
-    numberOfPlayers: {
-      get() {
-        return this.$store.getters.SELECTED_NUMBER_OF_PLAYERS;
-      },
-      set(value) {
-        this.setNumberOfPlayers(value);
-      }
-    },
     mages(): Mage[] {
       return getMages()
         .filter((mage: Mage) => this.selectedExpansions.includes(mage.expansion))
@@ -128,10 +97,8 @@ export default defineComponent({
   },
   methods: {
     ...mapMutations({
-      setExpansions: SELECT_EXPANSIONS,
       setNemesis: SELECT_NEMESIS,
-      setMages: SELECT_MAGES,
-      setNumberOfPlayers: SELECT_NUMBER_OF_PLAYERS
+      setMages: SELECT_MAGES
     }),
     selectRandomMages() {
       this.setMages(selectRandomItem(this.mages, this.numberOfPlayers));
