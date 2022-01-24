@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "core-js": "^3.20.3",
-    "register-service-worker": "^1.7.2",
     "vue": "^3.0.11",
     "vue-class-component": "^7.2.6",
     "vue-multiselect": "^3.0.0-alpha.2",
@@ -25,7 +24,6 @@
     "@typescript-eslint/parser": "^2.18.0",
     "@vue/cli-plugin-babel": "~4.5.0",
     "@vue/cli-plugin-eslint": "~4.5.0",
-    "@vue/cli-plugin-pwa": "~4.2.0",
     "@vue/cli-plugin-router": "^4.5.13",
     "@vue/cli-plugin-typescript": "^4.5.13",
     "@vue/cli-plugin-unit-jest": "~4.2.0",
