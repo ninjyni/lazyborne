@@ -28,19 +28,3 @@ export function selectRandomItem<T extends Nameable>(items: T[], count = 1): T[]
     .slice(0, count)
     .sort((a, b) => a.name?.localeCompare(b.name));
 }
-
-/**
- * Selects items from given item map based on expansion set
- *
- * @param expansions Which expansion to use when filtering
- * @param itemMap Which item map to use
- * @returns Items selected by expansion, sorted with default sort
- */
-//TODO to be removed?
-export function selectByExpansionSet<T>(expansions: ExpansionSet[], itemMap: Map<ExpansionSet, T[]>): T[] {
-  return expansions
-    .reduce((selectableItems, mapKey) => {
-      return selectableItems.concat(itemMap.get(mapKey) || []);
-    }, [] as T[])
-    .sort();
-}

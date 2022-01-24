@@ -98,13 +98,14 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { mapGetters } from "vuex";
-import { PLAYERS, SELECTED_MAGES, SELECTED_NEMESIS } from "../store/index";
+import { PLAYERS, SELECTED_MAGES, SELECTED_NEMESIS } from "@/store";
 import CardPositionModal from "./modals/CardPositionModal.vue";
 import ListSelectModal from "./modals/ListSelectModal.vue";
 import ReorderModal from "./modals/ReorderModal.vue";
 import Player from "../model/Player";
-import { shuffle } from "../helpers/array-helpers";
-import { CardPosition, Mage } from "../enums/enums";
+import Mage from "../model/Mage";
+import { shuffle } from "@/helpers/array-helpers";
+import { CardPosition, Mage as MageOption } from "@/enums/enums";
 
 export default defineComponent({
   name: "TurnOrder",
@@ -142,7 +143,7 @@ export default defineComponent({
       return this.remainingTurns[0];
     },
     showQuartzShard(): boolean {
-      return this.selectedMages.includes(Mage.Lash);
+      return this.selectedMages.some((mage: Mage) => mage.name === MageOption.Lash.valueOf());
     }
   },
   methods: {

@@ -5,6 +5,8 @@
   <multiselect
     v-model="selectedExpansions"
     :options="expansions"
+    track-by="name"
+    label="name"
     :multiple="true"
     :close-on-select="false"
     :show-labels="false"
@@ -15,22 +17,26 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { mapMutations } from "vuex";
-import { SELECT_EXPANSIONS } from "../../store/index";
-import { ExpansionSet } from "@/enums/enums";
+import { SELECT_EXPANSIONS } from "@/store";
+import { getExpansions } from "@/data";
+import Expansion from "@/model/Expansion";
 
 export default defineComponent({
   name: "ExpansionSelector",
   data() {
     return {
-      expansions: Object.values(ExpansionSet)
+      expansions: getExpansions()
     };
+  },
+  created() {
+    this.selectedExpansions = getExpansions();
   },
   computed: {
     selectedExpansions: {
-      get(): string[] {
+      get(): Expansion[] {
         return this.$store.getters.SELECTED_EXPANSIONS;
       },
-      set(value: string[]): void {
+      set(value: Expansion[]): void {
         this.setExpansions(value);
       }
     }

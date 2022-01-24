@@ -1,12 +1,12 @@
-import { Nameable } from "./interfaces";
+import { CardData, Nameable } from "./interfaces";
+import Expansion from "@/model/Expansion";
 
 export default class Card implements Nameable {
   name: string;
-  expansion: string;
+  expansion: Expansion;
 
-  // TODO type for data?
-  constructor(data: any) {
+  constructor(data: CardData) {
     this.name = data.name;
-    this.expansion = data.expansion;
+    this.expansion = data.expansion ? new Expansion(data.expansion) : Expansion.empty();
   }
 }

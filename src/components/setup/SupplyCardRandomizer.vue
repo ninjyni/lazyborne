@@ -7,17 +7,17 @@
 
   <h4 v-if="gems.length">Gems</h4>
   <ul>
-    <li v-for="gem in gems" :key="gem.name">{{ gem.name }}</li>
+    <li v-for="gem in gems" :key="gem.name"><CardLabel :card="gem" :show-expansion="showExpansion"></CardLabel></li>
   </ul>
 
   <h4 v-if="relics.length">Relics</h4>
   <ul>
-    <li v-for="relic in relics" :key="relic.name">{{ relic.name }}</li>
+    <li v-for="relic in relics" :key="relic.name"><CardLabel :card="relic" :show-expansion="showExpansion"></CardLabel></li>
   </ul>
 
   <h4 v-if="spells.length">Spells</h4>
   <ul>
-    <li v-for="spell in spells" :key="spell.name">{{ spell.name }}</li>
+    <li v-for="spell in spells" :key="spell.name"><CardLabel :card="spell" :show-expansion="showExpansion"></CardLabel></li>
   </ul>
 </template>
 
@@ -27,12 +27,15 @@ import { PropType } from "vue";
 import Card from "@/model/Card";
 import { selectRandomItem } from "../../helpers/array-helpers";
 import { getGems, getRelics, getSpells } from "../../data";
+import Expansion from "@/model/Expansion";
+import CardLabel from "@/components/setup/CardLabel.vue";
 
 export default defineComponent({
   name: "SupplyCardRandomizer",
+  components: { CardLabel },
   props: {
     selectedExpansions: {
-      type: Array as PropType<Array<string>>,
+      type: Array as PropType<Array<Expansion>>,
       required: true
     },
     selectableGems: {
@@ -55,20 +58,24 @@ export default defineComponent({
       spells: [] as Array<Card>
     };
   },
-  computed: {},
+  computed: {
+    showExpansion(): boolean {
+      return this.selectedExpansions.length > 1;
+    }
+  },
   methods: {
     selectRandomSupplyCards() {
       const filteredGems = this.selectableGems.filter((gem: Card) =>
-        this.selectedExpansions.includes(gem.expansion));
+        this.selectedExpansions.some(expansion => expansion.name === gem.expansion.name));
       this.gems = selectRandomItem(filteredGems, 3);
 
       const filteredRelics = this.selectableRelics.filter((relic: Card) =>
-        this.selectedExpansions.includes(relic.expansion)
+        this.selectedExpansions.some(expansion => expansion.name === relic.expansion.name)
       );
       this.relics = selectRandomItem(filteredRelics, 3);
 
       const filteredSpells = this.selectableSpells.filter((spell: Card) =>
-        this.selectedExpansions.includes(spell.expansion)
+        this.selectedExpansions.some(expansion => expansion.name === spell.expansion.name)
       );
       this.spells = selectRandomItem(filteredSpells, 4);
     }

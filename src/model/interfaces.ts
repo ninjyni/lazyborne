@@ -10,3 +10,13 @@ export interface Expedition {
 export interface Nameable {
   name: string;
 }
+
+export interface CardData {
+  name: string;
+  expansion?: string;
+}
+
+export interface ExpansionData {
+  name: string;
+  abbreviation: string;
+}

@@ -1,17 +1,10 @@
 import { Nameable } from "./interfaces";
+import Card from "@/model/Card";
 
-export default class Player implements Nameable {
-  name: string;
-  expansion: string;
+export default class Player extends Card implements Nameable {
 
   static empty(): Player {
     return new Player({ name: "" });
-  }
-
-  // TODO type for data?
-  constructor(data: any) {
-    this.name = data.name;
-    this.expansion = data.expansion;
   }
 
   isNemesis(): boolean {

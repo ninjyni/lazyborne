@@ -1,9 +1,8 @@
+import { State } from "vue";
+import { createStore } from "vuex";
+
 import Mage from "../model/Mage";
 import Nemesis from "../model/Nemesis";
-
-import { createStore } from "vuex";
-import { State } from "vue";
-import { ExpansionSet } from "@/enums/enums";
 
 export const SELECT_EXPANSIONS = "SELECT_EXPANSIONS";
 export const SELECT_NEMESIS = "SELECT_NEMESIS";
@@ -17,7 +16,7 @@ export const PLAYERS = "PLAYERS";
 
 export const store = createStore<State>({
   state: {
-    expansions: Object.values(ExpansionSet),
+    expansions: [],
     nemesis: undefined,
     players: [],
     mages: [],
@@ -74,7 +73,7 @@ export const store = createStore<State>({
         case 4:
           return mages.concat(nemeses);
         default:
-          throw new Error("Unapplicable number of players selected.");
+          throw new Error("Inapplicable number of players selected.");
       }
     }
   }

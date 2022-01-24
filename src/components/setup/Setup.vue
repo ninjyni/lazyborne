@@ -48,11 +48,12 @@ import { mapMutations } from "vuex";
 import ExpansionSelector from "./ExpansionSelector.vue";
 import PlayerCountSelector from "./PlayerCountSelector.vue";
 import SupplyCardRandomizer from "./SupplyCardRandomizer.vue";
+import Expansion from "@/model/Expansion";
 import Mage from "@/model/Mage";
 import Nemesis from "@/model/Nemesis";
-import { SELECT_MAGES, SELECT_NEMESIS } from "../../store/index";
-import { selectRandomItem } from "../../helpers/array-helpers";
-import { getMages, getNemeses } from "../../data";
+import { SELECT_MAGES, SELECT_NEMESIS } from "@/store";
+import { selectRandomItem } from "@/helpers/array-helpers";
+import { getMages, getNemeses } from "@/data";
 
 export default defineComponent({
   name: "Setup",
@@ -61,8 +62,14 @@ export default defineComponent({
     PlayerCountSelector,
     SupplyCardRandomizer
   },
+  data() {
+    return {
+      allMages: getMages(),
+      allNemeses: getNemeses()
+    };
+  },
   computed: {
-    selectedExpansions(): string[] {
+    selectedExpansions(): Expansion[] {
       return this.$store.getters.SELECTED_EXPANSIONS;
     },
     numberOfPlayers() {
@@ -85,14 +92,14 @@ export default defineComponent({
       }
     },
     mages(): Mage[] {
-      return getMages()
-        .filter((mage: Mage) => this.selectedExpansions.includes(mage.expansion))
-        .sort((a, b) => a.name?.localeCompare(b.name));
+      return this.allMages
+        .filter((mage: Mage) => this.selectedExpansions.some(expansion => expansion.name === mage.expansion.name))
+        .sort((a, b) => a.name.localeCompare(b.name));
     },
     nemeses(): Nemesis[] {
-      return getNemeses()
-        .filter((nemesis: Nemesis) => this.selectedExpansions.includes(nemesis.expansion))
-        .sort((a, b) => a.name?.localeCompare(b.name));
+      return this.allNemeses
+        .filter((nemesis: Nemesis) => this.selectedExpansions.some(expansion => expansion.name === nemesis.expansion.name))
+        .sort((a, b) => a.name.localeCompare(b.name));
     }
   },
   methods: {
