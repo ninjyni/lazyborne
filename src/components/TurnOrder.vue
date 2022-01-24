@@ -11,7 +11,7 @@
         :hidden="index === usedTurns.length - 1 && currentPlayer.name !== ''"
         :class="{ 'nemesis-turn': player.isNemesis() }"
       >
-        {{ player.name.charAt(0) }}
+        {{ player.name.substr(0, 3)}}
       </span>
     </div>
     <div v-if="showNextTurn"
@@ -248,6 +248,10 @@ export default defineComponent({
       padding: 0px 5px;
       margin: 1px;
     }
+
+    .nemesis-turn {
+      border-radius: 10%;
+    }
   }
 
   .turn-indicator {
@@ -262,11 +266,11 @@ export default defineComponent({
   }
 
   .current-turn {
-    background: #ebebeb;
+    background: #C3D5D5;
   }
 
   .next-turn {
-    background: #e0e0e0;
+    background: #DBE6E6;
   }
 
   .next-turn-btn {
@@ -285,7 +289,7 @@ export default defineComponent({
   }
 
   .nemesis-turn {
-    background: rgba(117, 2, 56, 0.1);
+    background: rgba(178, 135, 163, 0.5);
   }
 
   .secondary-actions {
