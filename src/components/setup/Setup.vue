@@ -14,7 +14,11 @@
       :searchable="false"
       :show-labels="false"
       placeholder="Select nemesis"
-    ></multiselect>
+    >
+      <template v-slot:singleLabel="props">
+        <CardLabel :card="props.option" :show-expansion="showExpansion"></CardLabel>
+      </template>
+    </multiselect>
 
     <button class="randomize-btn" @click="selectRandomNemesis">
       Select random nemesis
@@ -32,7 +36,14 @@
       :close-on-select="false"
       :show-labels="false"
       placeholder="Select mages"
-    ></multiselect>
+    >
+      <template v-slot:selection="{ values }">
+        <template v-for="(value, index) in values" :key="value.name">
+          <CardLabel :card="value" :show-expansion="showExpansion"> </CardLabel>
+          <span v-if="index + 1 < values.length">, </span>
+        </template>
+      </template>
+    </multiselect>
 
     <button class="randomize-btn" @click="selectRandomMages">
       Select random mages
@@ -54,10 +65,12 @@ import Nemesis from "@/model/Nemesis";
 import { SELECT_MAGES, SELECT_NEMESIS } from "@/store";
 import { selectRandomItem } from "@/helpers/array-helpers";
 import { getMages, getNemeses } from "@/data";
+import CardLabel from "@/components/setup/CardLabel.vue";
 
 export default defineComponent({
   name: "Setup",
   components: {
+    CardLabel,
     ExpansionSelector,
     PlayerCountSelector,
     SupplyCardRandomizer
@@ -74,6 +87,9 @@ export default defineComponent({
     },
     numberOfPlayers() {
       return this.$store.getters.SELECTED_NUMBER_OF_PLAYERS;
+    },
+    showExpansion(): boolean {
+      return this.selectedExpansions.length > 1;
     },
     selectedMages: {
       get() {
