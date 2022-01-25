@@ -49,6 +49,18 @@ export default defineComponent({
     selectableSpells: {
       type: Array as PropType<Array<Card>>,
       default: getSpells()
+    },
+    numberOfGems: {
+      type: Number,
+      default: 3
+    },
+    numberOfRelics: {
+      type: Number,
+      default: 2
+    },
+    numberOfSpells: {
+      type: Number,
+      default: 4
     }
   },
   data() {
@@ -67,17 +79,17 @@ export default defineComponent({
     selectRandomSupplyCards() {
       const filteredGems = this.selectableGems.filter((gem: Card) =>
         this.selectedExpansions.some(expansion => expansion.name === gem.expansion.name));
-      this.gems = selectRandomItem(filteredGems, 3);
+      this.gems = selectRandomItem(filteredGems, this.numberOfGems);
 
       const filteredRelics = this.selectableRelics.filter((relic: Card) =>
         this.selectedExpansions.some(expansion => expansion.name === relic.expansion.name)
       );
-      this.relics = selectRandomItem(filteredRelics, 3);
+      this.relics = selectRandomItem(filteredRelics, this.numberOfRelics);
 
       const filteredSpells = this.selectableSpells.filter((spell: Card) =>
         this.selectedExpansions.some(expansion => expansion.name === spell.expansion.name)
       );
-      this.spells = selectRandomItem(filteredSpells, 4);
+      this.spells = selectRandomItem(filteredSpells, this.numberOfSpells);
     }
   }
 });
