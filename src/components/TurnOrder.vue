@@ -182,7 +182,7 @@ export default defineComponent({
       if (usedNs.length === 0) {
         return;
       }
-      if (confirm("Sekoitetaanko Nemesis-vuorot pakkaan?")) {
+      if (confirm("Sekoitetaanko kaikki Nemesis-vuorot pakkaan?")) {
         this.usedTurns = this.usedTurns.filter(i => !i.isNemesis());
         this.remainingTurns = shuffle(this.remainingTurns.concat(usedNs));
         this.currentPlayer = Player.empty();
