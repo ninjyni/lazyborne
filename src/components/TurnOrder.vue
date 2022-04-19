@@ -43,7 +43,6 @@
         Reorder
       </button>
       <button
-        v-if="showSunder"
         id="sunder"
         class="btn"
         :disabled="hasGameStarted || !currentPlayer.isNemesis()"
@@ -121,7 +120,6 @@ export default defineComponent({
       usedTurns: [] as Array<Player>,
       currentPlayer: Player.empty(),
       showNextTurn: false,
-      showSunder: true,
       isReorderModalOpen: false,
       isShuffleMageCardToDeckModalOpen: false,
       isCardPositionModalOpen: false,
@@ -188,7 +186,6 @@ export default defineComponent({
         this.usedTurns = this.usedTurns.filter(i => !i.isNemesis());
         this.remainingTurns = shuffle(this.remainingTurns.concat(usedNs));
         this.currentPlayer = Player.empty();
-        this.showSunder = false;
       }
     },
     openReorderModal(): void {
@@ -207,7 +204,6 @@ export default defineComponent({
     restartGame(): void {
       if (confirm("Aloita uusi peli?")) {
         this.currentPlayer = Player.empty();
-        this.showSunder = true;
         this.startNewRound();
       }
     }
