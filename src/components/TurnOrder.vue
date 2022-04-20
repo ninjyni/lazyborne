@@ -22,7 +22,7 @@
     </div>
     <div v-else
       class="turn-indicator current-turn"
-      :class="{ 'nemesis-turn': currentPlayer.isNemesis() }"
+      :class="{ 'nemesis-turn': currentPlayer.isNemesis(), 'reminder': showReminder }"
     >
       {{ currentPlayer.name }}
     </div>
@@ -122,7 +122,8 @@ export default defineComponent({
       isReorderModalOpen: false,
       isShuffleMageCardToDeckModalOpen: false,
       isCardPositionModalOpen: false,
-      hasTurnChangeDelayPassed: true
+      hasTurnChangeDelayPassed: true,
+      showReminder: false
     };
   },
   computed: {
@@ -146,6 +147,7 @@ export default defineComponent({
   },
   methods: {
     nextTurn(): void {
+      this.showReminder = false;
       this.hasTurnChangeDelayPassed = false;
       setTimeout(() => (this.hasTurnChangeDelayPassed = true), 2000);
       if (this.remainingTurns.length === 0) {
@@ -171,6 +173,9 @@ export default defineComponent({
     },
     shuffleMageCardToDeck(selected: Player) {
       this.remainingTurns = shuffle(this.remainingTurns.concat(selected));
+      const index = this.usedTurns.findIndex(item => item.name === selected.name);
+      this.usedTurns.splice(index, 1);
+      this.showReminder = true;
       this.isShuffleMageCardToDeckModalOpen = false;
     },
     shuffleNemesisCardsToDeck() {
@@ -259,6 +264,10 @@ export default defineComponent({
     margin: 15px;
     font-size: 4em;
     border-radius: 5%;
+
+    &.reminder {
+      color: lightslategrey;
+    }
   }
 
   .current-turn {
