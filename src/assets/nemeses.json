@@ -39,6 +39,11 @@
       "name": "Maggoth",
       "expansion": "The New Age",
       "expeditionLevel": 1
+    },
+    {
+      "name": "Gate Witch",
+      "expansion": "War Eternal",
+      "expeditionLevel": 4
     }
   ]
 }

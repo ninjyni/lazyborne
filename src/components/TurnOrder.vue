@@ -146,19 +146,13 @@ export default defineComponent({
   },
   methods: {
     nextTurn(): void {
-      console.log("start used turns", this.usedTurns.length + ' ' + JSON.stringify(this.usedTurns));
-      console.log("start remaining turns", this.remainingTurns.length + ' ' + JSON.stringify(this.remainingTurns));
-      
       this.hasTurnChangeDelayPassed = false;
-      setTimeout(() => (this.hasTurnChangeDelayPassed = true),0);
+      setTimeout(() => (this.hasTurnChangeDelayPassed = true), 2000);
       if (this.remainingTurns.length === 0) {
         this.startNewRound();
       }
       this.currentPlayer = this.remainingTurns.shift()!;
       this.usedTurns.push(this.currentPlayer);
-
-      console.log("end used turns", this.usedTurns.length + ' ' + JSON.stringify(this.usedTurns));
-      console.log("end remaining turns", this.remainingTurns.length + ' ' + JSON.stringify(this.remainingTurns));
     },
     peekNextTurn(): void {
       this.showNextTurn = true;
