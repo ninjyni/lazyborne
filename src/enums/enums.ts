@@ -8,7 +8,8 @@ export enum Nemesis {
   Fenrix = "Fenrix",
   Ageless_Walker = "Ageless Walker",
   Arachnos = "Arachnos",
-  Maggoth = "Maggoth"
+  Maggoth = "Maggoth",
+  Gate_witch = "Gate Witch"
 }
 
 export enum Mage {

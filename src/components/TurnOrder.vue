@@ -65,6 +65,15 @@
       >
         Quartz Shard
       </button>
+      <button
+        v-if="showShuffleExcludingMage"
+        id="shuffle-excluding-mage-card"
+        class="btn"
+        :disabled="isShuffleExcludingMageDisabled"
+        @click="isShuffleExcludingMageModalOpen = true"
+      >
+        Shuffle excluding mage
+      </button>
     </div>
     <button
       class="next-turn-btn"
@@ -78,6 +87,12 @@
       v-if="isShuffleMageCardToDeckModalOpen"
       :items="getUsedMageTurns()"
       @close="shuffleMageCardToDeck"
+    />
+
+    <ListSelectModal
+      v-if="isShuffleExcludingMageModalOpen"
+      :items="getUsedMageTurns()"
+      @close="shuffleExcludingMage"
     />
 
     <ReorderModal
@@ -104,7 +119,7 @@ import ReorderModal from "./modals/ReorderModal.vue";
 import Player from "../model/Player";
 import type Mage from "../model/Mage";
 import { shuffle } from "@/helpers/array-helpers";
-import { CardPosition, Mage as MageOption } from "@/enums/enums";
+import { CardPosition, Mage as MageOption, Nemesis as NemesisOption } from "@/enums/enums";
 
 export default defineComponent({
   name: "TurnOrder",
@@ -123,7 +138,8 @@ export default defineComponent({
       isShuffleMageCardToDeckModalOpen: false,
       isCardPositionModalOpen: false,
       hasTurnChangeDelayPassed: true,
-      showReminder: false
+      showReminder: false,
+      isShuffleExcludingMageModalOpen: false
     };
   },
   computed: {
@@ -143,6 +159,12 @@ export default defineComponent({
     },
     showQuartzShard(): boolean {
       return this.selectedMages.some((mage: Mage) => mage.name === MageOption.Lash.valueOf());
+    },
+    showShuffleExcludingMage(): boolean {
+      return this.selectedNemesis?.name === NemesisOption.Gate_witch.valueOf();
+    },
+    isShuffleExcludingMageDisabled(): boolean {
+      return this.getUsedMageTurns().length === 0;
     }
   },
   methods: {
@@ -188,6 +210,15 @@ export default defineComponent({
         this.remainingTurns = shuffle(this.remainingTurns.concat(usedNs));
         this.currentPlayer = Player.empty();
       }
+    },
+    shuffleExcludingMage(selected: Player) {
+      this.startNewRound();
+      this.usedTurns.push(selected);
+      const index = this.remainingTurns.findIndex(item => item.name === selected.name);
+      this.remainingTurns.splice(index, 1);
+      shuffle(this.remainingTurns);
+      this.isShuffleExcludingMageModalOpen = false;
+      this.showReminder = true;
     },
     openReorderModal(): void {
       this.isReorderModalOpen = true;
