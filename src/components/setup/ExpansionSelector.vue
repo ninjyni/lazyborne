@@ -19,7 +19,7 @@ import { defineComponent } from "vue";
 import { mapMutations } from "vuex";
 import { SELECT_EXPANSIONS } from "@/store";
 import { getExpansions } from "@/data";
-import Expansion from "@/model/Expansion";
+import type Expansion from "@/model/Expansion";
 
 export default defineComponent({
   name: "ExpansionSelector",

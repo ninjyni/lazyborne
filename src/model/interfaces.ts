@@ -1,4 +1,4 @@
-import Mage from "./Mage";
+import type Mage from "./Mage";
 
 export interface Expedition {
   battle: number;

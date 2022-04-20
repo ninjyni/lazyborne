@@ -23,11 +23,11 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import { PropType } from "vue";
-import Card from "@/model/Card";
+import type { PropType } from "vue";
+import type Card from "@/model/Card";
 import { selectRandomItem } from "../../helpers/array-helpers";
 import { getGems, getRelics, getSpells } from "../../data";
-import Expansion from "@/model/Expansion";
+import type Expansion from "@/model/Expansion";
 import CardLabel from "@/components/setup/CardLabel.vue";
 
 export default defineComponent({

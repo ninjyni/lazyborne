@@ -7,11 +7,11 @@
     <div id="used-turns">
       <span
         v-for="(player, index) in usedTurns"
-        :key="player + index"
+        :key="player.name + index"
         :hidden="index === usedTurns.length - 1 && currentPlayer.name !== ''"
         :class="{ 'nemesis-turn': player.isNemesis() }"
       >
-        {{ player.name.substr(0, 3)}}
+        {{ player.name.substring(0, 3)}}
       </span>
     </div>
     <div v-if="showNextTurn"
@@ -41,7 +41,6 @@
         Reorder
       </button>
       <button
-        v-if="showSunder"
         id="sunder"
         class="btn"
         :disabled="hasGameStarted || !currentPlayer.isNemesis()"
@@ -103,7 +102,7 @@ import CardPositionModal from "./modals/CardPositionModal.vue";
 import ListSelectModal from "./modals/ListSelectModal.vue";
 import ReorderModal from "./modals/ReorderModal.vue";
 import Player from "../model/Player";
-import Mage from "../model/Mage";
+import type Mage from "../model/Mage";
 import { shuffle } from "@/helpers/array-helpers";
 import { CardPosition, Mage as MageOption } from "@/enums/enums";
 
@@ -120,7 +119,6 @@ export default defineComponent({
       usedTurns: [] as Array<Player>,
       currentPlayer: Player.empty(),
       showNextTurn: false,
-      showSunder: true,
       isReorderModalOpen: false,
       isShuffleMageCardToDeckModalOpen: false,
       isCardPositionModalOpen: false,
@@ -148,13 +146,19 @@ export default defineComponent({
   },
   methods: {
     nextTurn(): void {
+      console.log("start used turns", this.usedTurns.length + ' ' + JSON.stringify(this.usedTurns));
+      console.log("start remaining turns", this.remainingTurns.length + ' ' + JSON.stringify(this.remainingTurns));
+      
       this.hasTurnChangeDelayPassed = false;
-      setTimeout(() => (this.hasTurnChangeDelayPassed = true), 2000);
+      setTimeout(() => (this.hasTurnChangeDelayPassed = true),0);
       if (this.remainingTurns.length === 0) {
         this.startNewRound();
       }
       this.currentPlayer = this.remainingTurns.shift()!;
       this.usedTurns.push(this.currentPlayer);
+
+      console.log("end used turns", this.usedTurns.length + ' ' + JSON.stringify(this.usedTurns));
+      console.log("end remaining turns", this.remainingTurns.length + ' ' + JSON.stringify(this.remainingTurns));
     },
     peekNextTurn(): void {
       this.showNextTurn = true;
@@ -184,7 +188,6 @@ export default defineComponent({
         this.usedTurns = this.usedTurns.filter(i => !i.isNemesis());
         this.remainingTurns = shuffle(this.remainingTurns.concat(usedNs));
         this.currentPlayer = Player.empty();
-        this.showSunder = false;
       }
     },
     openReorderModal(): void {
@@ -203,7 +206,6 @@ export default defineComponent({
     restartGame(): void {
       if (confirm("Aloita uusi peli?")) {
         this.currentPlayer = Player.empty();
-        this.showSunder = true;
         this.startNewRound();
       }
     }
@@ -271,6 +273,10 @@ export default defineComponent({
 
   .next-turn {
     background: #DBE6E6;
+
+    &.nemesis-turn {
+      background: rgba(178, 135, 163, 0.3);
+    }
   }
 
   .next-turn-btn {

@@ -1,4 +1,4 @@
-import { CardData, Nameable } from "./interfaces";
+import type { CardData, Nameable } from "./interfaces";
 import Expansion from "@/model/Expansion";
 
 export default class Card implements Nameable {

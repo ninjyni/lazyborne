@@ -1,4 +1,4 @@
-import { Nameable } from "./interfaces";
+import type { Nameable } from "./interfaces";
 import Card from "@/model/Card";
 
 export default class Player extends Card implements Nameable {

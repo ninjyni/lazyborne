@@ -1,4 +1,4 @@
-import { Nameable } from "./interfaces";
+import type { Nameable } from "./interfaces";
 
 export default class Expansion implements Nameable {
   name: string;

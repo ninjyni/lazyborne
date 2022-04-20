@@ -1,4 +1,4 @@
-import { State } from "vue";
+import type { State } from "vue";
 import { createStore } from "vuex";
 
 import Mage from "../model/Mage";

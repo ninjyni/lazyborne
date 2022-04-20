@@ -10,7 +10,7 @@ import Card from "@/model/Card";
 import Expansion from "@/model/Expansion";
 import Mage from "@/model/Mage";
 import Nemesis from "@/model/Nemesis";
-import { CardData, ExpansionData } from "@/model/interfaces";
+import type { CardData, ExpansionData } from "@/model/interfaces";
 
 export function getMages(): Mage[] {
   return mageOptions.data.map((data: CardData) => new Mage(mapExpansion(data)));

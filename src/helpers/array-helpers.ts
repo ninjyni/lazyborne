@@ -1,5 +1,5 @@
 import { ExpansionSet } from "@/enums/enums";
-import { Nameable } from "@/model/interfaces";
+import type { Nameable } from "@/model/interfaces";
 
 /**
  * Shuffles the given array
