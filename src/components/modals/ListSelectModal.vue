@@ -39,7 +39,7 @@ export default defineComponent({
   },
   data() {
     return {
-      selected: undefined
+      selected: this.items[0]
     };
   },
   methods: {
