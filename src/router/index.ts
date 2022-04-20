@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import TurnOrder from "../components/TurnOrder.vue";
-import Setup from "../components/Setup.vue";
+import Setup from "../components/setup/Setup.vue";
 
 const routes = [
   {

@@ -5,8 +5,8 @@
     </template>
     <template #body>
       <label
-        v-for="(item, index) in items"
-        :key="item + index"
+        v-for="item in items"
+        :key="item.name"
         class="select-item"
       >
         <input type="radio" v-model="selected" :value="item" />
@@ -21,6 +21,8 @@
 </template>
 
 <script lang="ts">
+import type { Nameable } from "@/model/interfaces";
+import type { PropType } from "vue";
 import { defineComponent } from "vue";
 import AppModal from "./AppModal.vue";
 
@@ -31,13 +33,13 @@ export default defineComponent({
   },
   props: {
     items: {
-      type: Array,
+      type:  Array as PropType<Array<Nameable>>,
       required: true
     }
   },
   data() {
     return {
-      selected: undefined
+      selected: this.items[0]
     };
   },
   methods: {

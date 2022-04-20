@@ -4,11 +4,7 @@
       Reorder turns
     </template>
     <template #body>
-      <Draggable
-        v-model="reorderedItems"
-        item-key="index"
-        class="reorder-items"
-      >
+      <Draggable v-model="reorderedItems" item-key="index" class="reorder-items">
         <template #item="{element}">
           <div class="reorder-item">{{ element.name }}</div>
         </template>

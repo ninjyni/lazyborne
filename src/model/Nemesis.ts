@@ -1,9 +1,7 @@
 import Player from "./Player";
 
 export default class Nemesis extends Player {
-  constructor(name: string) {
-    super(name);
-  }
+  expeditionLevel?: number;
 
   isNemesis(): boolean {
     return true;

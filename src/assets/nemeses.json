@@ -1,0 +1,49 @@
+{
+  "data": [
+    {
+      "name": "Carapace Queen",
+      "expansion": "Core",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Crooked Mask",
+      "expansion": "Core",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Prince of Gluttons",
+      "expansion": "Core",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Rageborne",
+      "expansion": "Core",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Fenrix",
+      "expansion": "The New Age",
+      "expeditionLevel": 4
+    },
+    {
+      "name": "Ageless Walker",
+      "expansion": "The New Age",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Arachnos",
+      "expansion": "The New Age",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Maggoth",
+      "expansion": "The New Age",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Gate Witch",
+      "expansion": "War Eternal",
+      "expeditionLevel": 4
+    }
+  ]
+}

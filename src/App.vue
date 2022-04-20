@@ -25,7 +25,7 @@ html {
     margin: 0px;
     padding: 0px;
     height: inherit;
-    background-color: lightgrey;
+    background-color: #ebebeb;
 
     #app {
       display: flex;

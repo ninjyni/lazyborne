@@ -1,20 +1,10 @@
-export default class Player {
-  private _name?: string;
+import type { Nameable } from "./interfaces";
+import Card from "@/model/Card";
+
+export default class Player extends Card implements Nameable {
 
   static empty(): Player {
-    return new Player("");
-  }
-
-  constructor(name: string) {
-    this._name = name;
-  }
-
-  get name(): string {
-    return this._name || "";
-  }
-
-  set name(name: string) {
-    this._name = name;
+    return new Player({ name: "" });
   }
 
   isNemesis(): boolean {

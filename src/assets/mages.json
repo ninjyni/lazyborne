@@ -1,0 +1,68 @@
+{
+  "data": [
+    {
+      "name": "Adelheim",
+      "expansion": "Core"
+    },
+    {
+      "name": "Brama",
+      "expansion": "Core"
+    },
+    {
+      "name": "Jian",
+      "expansion": "Core"
+    },
+    {
+      "name": "Kadir",
+      "expansion": "Core"
+    },
+    {
+      "name": "Lash",
+      "expansion": "Core"
+    },
+    {
+      "name": "Mist",
+      "expansion": "Core"
+    },
+    {
+      "name": "Phaedraxa",
+      "expansion": "Core"
+    },
+    {
+      "name": "Xaxos",
+      "expansion": "Core"
+    },
+    {
+      "name": "Claudia",
+      "expansion": "The New Age"
+    },
+    {
+      "name": "Gygar",
+      "expansion": "The New Age"
+    },
+    {
+      "name": "Lost",
+      "expansion": "The New Age"
+    },
+    {
+      "name": "Rhia",
+      "expansion": "The New Age"
+    },
+    {
+      "name": "Sahala",
+      "expansion": "The New Age"
+    },
+    {
+      "name": "Soskel",
+      "expansion": "The New Age"
+    },
+    {
+      "name": "Talix",
+      "expansion": "The New Age"
+    },
+    {
+      "name": "Taqren",
+      "expansion": "The New Age"
+    }
+  ]
+}

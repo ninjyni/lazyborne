@@ -2,29 +2,27 @@
   <div id="turns-container">
     <div class="header-row">
       <a class="restart-icon" @click="restartGame">&#8634;</a>
-      <h3 class="nemesis-name">{{ nemesisName }}</h3>
+      <h3 class="nemesis-name">{{ selectedNemesis?.name }}</h3>
     </div>
     <div id="used-turns">
       <span
         v-for="(player, index) in usedTurns"
-        :key="player + index"
+        :key="player.name + index"
         :hidden="index === usedTurns.length - 1 && currentPlayer.name !== ''"
         :class="{ 'nemesis-turn': player.isNemesis() }"
       >
-        {{ player.name.charAt(0) }}
+        {{ player.name.substring(0, 3)}}
       </span>
     </div>
-    <div
-      v-if="showNextTurn"
+    <div v-if="showNextTurn"
       class="turn-indicator next-turn"
       :class="{ 'nemesis-turn': nextPlayer.isNemesis() }"
     >
       {{ nextPlayer.name }}
     </div>
-    <div
-      v-else
+    <div v-else
       class="turn-indicator current-turn"
-      :class="{ 'nemesis-turn': currentPlayer.isNemesis() }"
+      :class="{ 'nemesis-turn': currentPlayer.isNemesis(), 'reminder': showReminder }"
     >
       {{ currentPlayer.name }}
     </div>
@@ -67,6 +65,15 @@
       >
         Quartz Shard
       </button>
+      <button
+        v-if="showShuffleExcludingMage"
+        id="shuffle-excluding-mage-card"
+        class="btn"
+        :disabled="isShuffleExcludingMageDisabled"
+        @click="isShuffleExcludingMageModalOpen = true"
+      >
+        Shuffle excluding mage
+      </button>
     </div>
     <button
       class="next-turn-btn"
@@ -80,6 +87,12 @@
       v-if="isShuffleMageCardToDeckModalOpen"
       :items="getUsedMageTurns()"
       @close="shuffleMageCardToDeck"
+    />
+
+    <ListSelectModal
+      v-if="isShuffleExcludingMageModalOpen"
+      :items="getUsedMageTurns()"
+      @close="shuffleExcludingMage"
     />
 
     <ReorderModal
@@ -99,13 +112,14 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { mapGetters } from "vuex";
-import { PLAYERS, SELECTED_MAGES, SELECTED_NEMESIS } from "../store/index";
+import { PLAYERS, SELECTED_MAGES, SELECTED_NEMESIS } from "@/store";
 import CardPositionModal from "./modals/CardPositionModal.vue";
 import ListSelectModal from "./modals/ListSelectModal.vue";
 import ReorderModal from "./modals/ReorderModal.vue";
 import Player from "../model/Player";
-import { shuffle } from "../helpers/array-helpers";
-import { CardPosition, Mage } from "../enums/enums";
+import type Mage from "../model/Mage";
+import { shuffle } from "@/helpers/array-helpers";
+import { CardPosition, Mage as MageOption, Nemesis as NemesisOption } from "@/enums/enums";
 
 export default defineComponent({
   name: "TurnOrder",
@@ -123,13 +137,15 @@ export default defineComponent({
       isReorderModalOpen: false,
       isShuffleMageCardToDeckModalOpen: false,
       isCardPositionModalOpen: false,
-      hasTurnChangeDelayPassed: true
+      hasTurnChangeDelayPassed: true,
+      showReminder: false,
+      isShuffleExcludingMageModalOpen: false
     };
   },
   computed: {
     ...mapGetters({
       selectedMages: SELECTED_MAGES,
-      nemesisName: SELECTED_NEMESIS,
+      selectedNemesis: SELECTED_NEMESIS,
       players: PLAYERS
     }),
     hasGameStarted(): boolean {
@@ -142,11 +158,18 @@ export default defineComponent({
       return this.remainingTurns[0];
     },
     showQuartzShard(): boolean {
-      return this.selectedMages.includes(Mage.Lash);
+      return this.selectedMages.some((mage: Mage) => mage.name === MageOption.Lash.valueOf());
+    },
+    showShuffleExcludingMage(): boolean {
+      return this.selectedNemesis?.name === NemesisOption.Gate_witch.valueOf();
+    },
+    isShuffleExcludingMageDisabled(): boolean {
+      return this.getUsedMageTurns().length === 0;
     }
   },
   methods: {
     nextTurn(): void {
+      this.showReminder = false;
       this.hasTurnChangeDelayPassed = false;
       setTimeout(() => (this.hasTurnChangeDelayPassed = true), 2000);
       if (this.remainingTurns.length === 0) {
@@ -168,13 +191,13 @@ export default defineComponent({
     getUsedMageTurns(): Player[] {
       const usedMageTurns = this.usedTurns.filter(player => player.isMage());
       // Return unique values
-      return usedMageTurns.filter(
-        (mage, index) =>
-          usedMageTurns.findIndex(obj => obj.name === mage.name) === index
-      );
+      return usedMageTurns.filter((mage, index) => usedMageTurns.findIndex(obj => obj.name === mage.name) === index);
     },
     shuffleMageCardToDeck(selected: Player) {
       this.remainingTurns = shuffle(this.remainingTurns.concat(selected));
+      const index = this.usedTurns.findIndex(item => item.name === selected.name);
+      this.usedTurns.splice(index, 1);
+      this.showReminder = true;
       this.isShuffleMageCardToDeckModalOpen = false;
     },
     shuffleNemesisCardsToDeck() {
@@ -187,6 +210,15 @@ export default defineComponent({
         this.remainingTurns = shuffle(this.remainingTurns.concat(usedNs));
         this.currentPlayer = Player.empty();
       }
+    },
+    shuffleExcludingMage(selected: Player) {
+      this.startNewRound();
+      this.usedTurns.push(selected);
+      const index = this.remainingTurns.findIndex(item => item.name === selected.name);
+      this.remainingTurns.splice(index, 1);
+      shuffle(this.remainingTurns);
+      this.isShuffleExcludingMageModalOpen = false;
+      this.showReminder = true;
     },
     openReorderModal(): void {
       this.isReorderModalOpen = true;
@@ -248,6 +280,10 @@ export default defineComponent({
       padding: 0px 5px;
       margin: 1px;
     }
+
+    .nemesis-turn {
+      border-radius: 10%;
+    }
   }
 
   .turn-indicator {
@@ -259,14 +295,22 @@ export default defineComponent({
     margin: 15px;
     font-size: 4em;
     border-radius: 5%;
+
+    &.reminder {
+      color: lightslategrey;
+    }
   }
 
   .current-turn {
-    background: #ebebeb;
+    background: #C3D5D5;
   }
 
   .next-turn {
-    background: #e0e0e0;
+    background: #DBE6E6;
+
+    &.nemesis-turn {
+      background: rgba(178, 135, 163, 0.3);
+    }
   }
 
   .next-turn-btn {
@@ -285,7 +329,7 @@ export default defineComponent({
   }
 
   .nemesis-turn {
-    background: rgba(117, 2, 56, 0.1);
+    background: rgba(178, 135, 163, 0.5);
   }
 
   .secondary-actions {
