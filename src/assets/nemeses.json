@@ -44,6 +44,16 @@
       "name": "Gate Witch",
       "expansion": "War Eternal",
       "expeditionLevel": 4
+    },
+    {
+      "name": "Blight Lord",
+      "expansion": "The Nameless",
+      "expeditionLevel": 2
+    },
+    {
+      "name": "Wayward One",
+      "expansion": "The Nameless",
+      "expeditionLevel": 3
     }
   ]
 }
