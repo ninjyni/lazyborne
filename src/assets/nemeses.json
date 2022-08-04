@@ -54,6 +54,16 @@
       "name": "Wayward One",
       "expansion": "The Nameless",
       "expeditionLevel": 3
+    },
+    {
+      "name": "Knight of Shackles",
+      "expansion": "The Void",
+      "expeditionLevel": 0
+    },
+    {
+      "name": "Maiden of Thorns",
+      "expansion": "The Void",
+      "expeditionLevel": 0
     }
   ]
 }
