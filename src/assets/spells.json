@@ -127,6 +127,30 @@
     {
       "name": "Thermal Dart",
       "expansion": "The Void"
+    },
+    {
+      "name": "Char",
+      "expansion": "The Outer Dark"
+    },
+    {
+      "name": "Catalyst",
+      "expansion": "The Outer Dark"
+    },
+    {
+      "name": "Feedback Aura",
+      "expansion": "The Outer Dark"
+    },
+    {
+      "name": "Nether Conduit",
+      "expansion": "The Outer Dark"
+    },
+    {
+      "name": "Pyromancy",
+      "expansion": "The Outer Dark"
+    },
+    {
+      "name": "Scorch",
+      "expansion": "The Outer Dark"
     }
   ]
 }

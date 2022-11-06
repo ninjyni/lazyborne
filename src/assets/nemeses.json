@@ -64,6 +64,16 @@
       "name": "Maiden of Thorns",
       "expansion": "The Void",
       "expeditionLevel": 0
+    },
+    {
+      "name": "Thrice-Dead Prophet",
+      "expansion": "The Outer Dark",
+      "expeditionLevel": 0
+    },
+    {
+      "name": "Wraithmonger",
+      "expansion": "The Outer Dark",
+      "expeditionLevel": 0
     }
   ]
 }
