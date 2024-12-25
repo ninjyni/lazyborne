@@ -59,7 +59,7 @@ export const store = createStore<State>({
     [PLAYERS]: state => {
       const nemeses = new Array(2).fill(state.nemesis || new Nemesis({ name: "Nemesis" }));
 
-      if (state.nemesis.name === "Thief of Dreams") {
+      if (state.nemesis?.name === "Thief of Dreams") {
         nemeses[0] = new Nemesis({name: "Delirium"});
       }
 
