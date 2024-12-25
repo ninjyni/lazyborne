@@ -74,6 +74,26 @@
       "name": "Wraithmonger",
       "expansion": "The Outer Dark",
       "expeditionLevel": 0
+    },
+    {
+      "name": "Experiment 153",
+      "expansion": "Outcasts",
+      "expeditionLevel": 1
+    },
+    {
+      "name": "Fountain of Souls",
+      "expansion": "Outcasts",
+      "expeditionLevel": 4
+    },
+    {
+      "name": "Risen Thrall",
+      "expansion": "Outcasts",
+      "expeditionLevel": 3
+    },
+    {
+      "name": "Thief of Dreams",
+      "expansion": "Outcasts",
+      "expeditionLevel": 2
     }
   ]
 }

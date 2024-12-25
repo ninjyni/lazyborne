@@ -151,6 +151,62 @@
     {
       "name": "Scorch",
       "expansion": "The Outer Dark"
+    },
+    {
+      "name": "Arcane Relay",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Dizzying Burst",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Fortified Frost",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Gathered Will",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Hasted Intellect",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Infused Ignition",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Lightning Arrow",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Paired Storm",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Radiant Conflux",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Shattering Bolt",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Swarm of Flame",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Tornado of Insight",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Twisted Fang",
+      "expansion": "Outcasts"
+    },
+    {
+      "name": "Unstable Rift",
+      "expansion": "Outcasts"
     }
   ]
 }
