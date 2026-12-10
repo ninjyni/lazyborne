@@ -1,17 +1,921 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <link rel="icon" href="/favicon.ico" />
-    <title>Lazyborne</title>
-  </head>
-  <body>
-    <noscript>
-      <strong>We're sorry but this app doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
-    </noscript>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>Lazyborne</title>
+<style>
+html { height: 100%; }
+body { margin: 0; padding: 0; height: inherit; background-color: #ebebeb; }
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+}
+#view { display: contents; }
+
+/* Navigation */
+.main-nav { min-height: 50px; display: flex; }
+.top-panel-link {
+  background-color: rgba(117, 2, 56, 0.8);
+  flex: 1;
+  color: lightgrey;
+  text-decoration: none;
+  font-size: 1.15em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.top-panel-link.active { background-color: rgba(117, 2, 56, 1); }
+
+/* Setup */
+.setup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 10px;
+}
+.setup-container h4 { margin-top: 5px; margin-bottom: 5px; }
+.setup-container ul.cards { list-style-type: none; text-align: start; margin-top: 5px; }
+.randomize-btn {
+  margin-top: 1em;
+  border-radius: 5%;
+  height: 3em;
+  width: 70%;
+  border: none;
+  background-color: #0f7173;
+  color: lightgrey;
+}
+h3 + .randomize-btn { margin-top: 0; }
+.expansion-info { font-size: 0.85em; }
+
+.number-of-players-selection { font-weight: bold; font-size: 1.2em; }
+.number-of-players-selection button {
+  background-color: #0f7173;
+  color: lightgrey;
+  border: none;
+  height: 2em;
+  padding: 0 0.9em 0;
+}
+.number-of-players-selection button:disabled { background-color: lightslategrey; }
+.number-of-players-selection span { margin: 0 0.8em 0; }
+
+/* Dropdown select */
+.dropdown { position: relative; width: 100%; text-align: left; }
+.dropdown-toggle {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+.dropdown-toggle .placeholder { color: #adadad; }
+.dropdown-arrow {
+  border: solid #999;
+  border-width: 0 2px 2px 0;
+  padding: 3px;
+  margin: 0 4px 3px 8px;
+  transform: rotate(45deg);
+  flex: none;
+}
+.dropdown.open .dropdown-arrow { transform: rotate(-135deg); margin-bottom: -3px; }
+.dropdown-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 50;
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+}
+.dropdown-option { padding: 12px; min-height: 40px; box-sizing: border-box; cursor: pointer; }
+.dropdown-option.selected { font-weight: bold; background: #f3f3f3; }
+.dropdown-option.selected::after { content: " \2713"; }
+.dropdown-option:hover { background: rgba(117, 2, 56, 0.8); color: lightgrey; }
+
+/* Turn order */
+#turns-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#turns-container .header-row { position: relative; display: flex; align-items: center; width: 100%; }
+#turns-container .restart-icon {
+  align-self: flex-start;
+  padding: 15px; /* part of the tap area */
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 2em;
+  line-height: 1;
+  cursor: pointer;
+}
+/* Centered over the row; clicks pass through so they never block the restart button */
+#turns-container .nemesis-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+#used-turns { display: flex; align-items: center; margin-bottom: 10px; height: 2.5em; }
+#used-turns span { font-size: 2em; padding: 0 5px; margin: 1px; }
+#used-turns .nemesis-turn { border-radius: 10%; }
+#turns-container .turn-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  height: 35%;
+  margin: 15px;
+  font-size: 4em;
+  border-radius: 5%;
+}
+#turns-container .turn-indicator.reminder { color: lightslategrey; }
+#turns-container .current-turn { background: #C3D5D5; }
+#turns-container .next-turn { background: #DBE6E6; }
+#turns-container .next-turn.nemesis-turn { background: rgba(178, 135, 163, 0.3); }
+#turns-container .nemesis-turn { background: rgba(178, 135, 163, 0.5); }
+.next-turn-btn {
+  border-radius: 50%;
+  height: 10em;
+  width: 10em;
+  margin: 2em;
+  border: none;
+  background-color: #750238;
+  color: lightgrey;
+  transition: background-color 100ms ease-in;
+}
+.next-turn-btn:disabled { background-color: lightslategrey; }
+.secondary-actions .btn {
+  border-radius: 5%;
+  height: 3em;
+  min-width: 7em;
+  margin: 2em 1em 0;
+  border: none;
+  background-color: #0f7173;
+  color: lightgrey;
+}
+.secondary-actions .btn:disabled { background-color: lightslategrey; }
+[data-action="peek"] { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  top: 0; bottom: 0; left: 0; right: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #2c3e50;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+.modal {
+  background: #ffffff;
+  box-shadow: 2px 2px 20px 1px;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+}
+.modal-header, .modal-footer { padding: 15px; display: flex; }
+.modal-header { border-bottom: 1px solid #eeeeee; color: #750238; justify-content: space-between; }
+.modal-footer { border-top: 1px solid #eeeeee; justify-content: flex-end; }
+.modal-body { position: relative; padding: 20px 10px; }
+.btn-ok {
+  border-radius: 5%;
+  height: 3em;
+  width: 7em;
+  border: none;
+  background-color: #0f7173;
+  color: lightgrey;
+}
+
+.select-modal .select-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 2em;
+  margin: 0.2em 0;
+}
+.select-modal .select-item input { opacity: 0; width: 0; height: 0; }
+.select-modal .select-item input:checked + .custom-radio-control {
+  background: radial-gradient(currentcolor 50%, rgba(255, 0, 0, 0) 51%);
+}
+.select-modal .custom-radio-control {
+  display: block;
+  margin-right: 0.3em;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  border: 0.1em solid currentColor;
+}
+
+.reorder-modal .reorder-items { display: flex; flex-direction: column; height: 50vh; width: 70vw; }
+.reorder-modal .reorder-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3em;
+  border: 2px solid #ebebeb;
+  border-bottom: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.reorder-modal .reorder-item:last-child { border-bottom: 2px solid #ebebeb; }
+.reorder-modal .reorder-item.dragging { background: rgba(15, 113, 115, 0.2); }
+
+.card-position-modal .turn-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5em;
+  height: 4em;
+  font-size: 4em;
+  border-radius: 4%;
+  margin: 0.2em 0.2em 0.4em 0.2em;
+  background: #ebebeb;
+}
+.card-position-modal .turn-indicator.nemesis-turn { background: rgba(117, 2, 56, 0.1); }
+.top-bottom-selection { display: flex; overflow: hidden; margin: 0.6em 0.2em 0.4em 0.6em; }
+.top-bottom-selection input { display: none; }
+.top-bottom-selection input:checked + label { background-color: rgba(15, 113, 115, 0.3); }
+.top-bottom-selection label {
+  flex: 1;
+  background-color: #e4e4e4;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 1.5em;
+  line-height: 1;
+  text-align: center;
+  padding: 8px 16px;
+  margin-right: -1px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px rgba(255, 255, 255, 0.1);
+  transition: all 0.1s ease-in-out;
+  cursor: pointer;
+}
+.top-bottom-selection label:first-of-type { border-radius: 4px 0 0 4px; }
+.top-bottom-selection label:last-of-type { border-radius: 0 4px 4px 0; }
+</style>
+</head>
+<body>
+<noscript><strong>This app doesn't work without JavaScript enabled.</strong></noscript>
+<div id="app">
+  <nav class="main-nav">
+    <a class="top-panel-link" href="#/setup" data-route="setup">Setup</a>
+    <a class="top-panel-link" href="#/turn-order" data-route="turn-order">Turn order deck</a>
+  </nav>
+  <div id="view"></div>
+</div>
+<div id="modal-root"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Data ---------- */
+  const EXPANSIONS = [
+    {"name": "Core", "abbreviation": "AE"},
+    {"name": "The New Age", "abbreviation": "NA"},
+    {"name": "War Eternal", "abbreviation": "WE"},
+    {"name": "The Nameless", "abbreviation": "N"},
+    {"name": "The Void", "abbreviation": "V"},
+    {"name": "The Outer Dark", "abbreviation": "OD"},
+    {"name": "Outcasts", "abbreviation": "O"}
+  ];
+  const MAGE_DATA = [
+    {"name": "Adelheim", "expansion": "Core"},
+    {"name": "Brama", "expansion": "Core"},
+    {"name": "Jian", "expansion": "Core"},
+    {"name": "Kadir", "expansion": "Core"},
+    {"name": "Lash", "expansion": "Core"},
+    {"name": "Mist", "expansion": "Core"},
+    {"name": "Phaedraxa", "expansion": "Core"},
+    {"name": "Xaxos", "expansion": "Core"},
+    {"name": "Claudia", "expansion": "The New Age"},
+    {"name": "Gygar", "expansion": "The New Age"},
+    {"name": "Lost", "expansion": "The New Age"},
+    {"name": "Rhia", "expansion": "The New Age"},
+    {"name": "Sahala", "expansion": "The New Age"},
+    {"name": "Soskel", "expansion": "The New Age"},
+    {"name": "Talix", "expansion": "The New Age"},
+    {"name": "Taqren", "expansion": "The New Age"},
+    {"name": "Malastar", "expansion": "The Nameless"},
+    {"name": "Sparrow", "expansion": "The Void"},
+    {"name": "Xaxos (The Void)", "expansion": "The Void"},
+    {"name": "Indira", "expansion": "The Outer Dark"},
+    {"name": "Remnant", "expansion": "The Outer Dark"},
+    {"name": "Arachnos (O)", "expansion": "Outcasts"},
+    {"name": "Dezmodia (O)", "expansion": "Outcasts"},
+    {"name": "Ilya", "expansion": "Outcasts"},
+    {"name": "Kel", "expansion": "Outcasts"},
+    {"name": "Qu (O)", "expansion": "Outcasts"},
+    {"name": "Taqren (O)", "expansion": "Outcasts"},
+    {"name": "Thraxir", "expansion": "Outcasts"},
+    {"name": "Z'hana (O)", "expansion": "Outcasts"}
+  ];
+  const NEMESIS_DATA = [
+    {"name": "Carapace Queen", "expansion": "Core", "expeditionLevel": 1},
+    {"name": "Crooked Mask", "expansion": "Core", "expeditionLevel": 1},
+    {"name": "Prince of Gluttons", "expansion": "Core", "expeditionLevel": 1},
+    {"name": "Rageborne", "expansion": "Core", "expeditionLevel": 1},
+    {"name": "Fenrix", "expansion": "The New Age", "expeditionLevel": 4},
+    {"name": "Ageless Walker", "expansion": "The New Age", "expeditionLevel": 1},
+    {"name": "Arachnos", "expansion": "The New Age", "expeditionLevel": 1},
+    {"name": "Maggoth", "expansion": "The New Age", "expeditionLevel": 1},
+    {"name": "Gate Witch", "expansion": "War Eternal", "expeditionLevel": 4},
+    {"name": "Blight Lord", "expansion": "The Nameless", "expeditionLevel": 2},
+    {"name": "Wayward One", "expansion": "The Nameless", "expeditionLevel": 3},
+    {"name": "Knight of Shackles", "expansion": "The Void", "expeditionLevel": 0},
+    {"name": "Maiden of Thorns", "expansion": "The Void", "expeditionLevel": 0},
+    {"name": "Thrice-Dead Prophet", "expansion": "The Outer Dark", "expeditionLevel": 0},
+    {"name": "Wraithmonger", "expansion": "The Outer Dark", "expeditionLevel": 0},
+    {"name": "Experiment 153", "expansion": "Outcasts", "expeditionLevel": 1},
+    {"name": "Fountain of Souls", "expansion": "Outcasts", "expeditionLevel": 4},
+    {"name": "Risen Thrall", "expansion": "Outcasts", "expeditionLevel": 3},
+    {"name": "Thief of Dreams", "expansion": "Outcasts", "expeditionLevel": 2}
+  ];
+  const GEMS = [
+    {"name": "V'riswood Amber", "expansion": "Core"},
+    {"name": "Diamond Cluster", "expansion": "Core"},
+    {"name": "Burning Opal", "expansion": "Core"},
+    {"name": "Jade", "expansion": "Core"},
+    {"name": "Clouded Sapphire", "expansion": "Core"},
+    {"name": "Searing Ruby", "expansion": "Core"},
+    {"name": "Sifter's Pearl", "expansion": "Core"},
+    {"name": "Resonant Pearl", "expansion": "The New Age"},
+    {"name": "Energized Rubidium", "expansion": "The New Age"},
+    {"name": "Exogranite", "expansion": "The New Age"},
+    {"name": "Lurking Sionite", "expansion": "The New Age"},
+    {"name": "Recurring Jasper", "expansion": "The New Age"},
+    {"name": "Unrefined Blaststone", "expansion": "The New Age"},
+    {"name": "Leeching Agate", "expansion": "The Nameless"},
+    {"name": "Fossilized Scarab", "expansion": "The Void"},
+    {"name": "Alien Element", "expansion": "The Outer Dark"},
+    {"name": "Haunted Berylite", "expansion": "The Outer Dark"},
+    {"name": "Pain Stone", "expansion": "The Outer Dark"},
+    {"name": "Duplicating Sazite", "expansion": "Outcasts"},
+    {"name": "Elongated Looq", "expansion": "Outcasts"},
+    {"name": "Galvanized Sapphire", "expansion": "Outcasts"},
+    {"name": "Helix of Amber", "expansion": "Outcasts"},
+    {"name": "Molten Peridot", "expansion": "Outcasts"},
+    {"name": "Petrified Phoenixium", "expansion": "Outcasts"},
+    {"name": "Soulfire", "expansion": "Outcasts"},
+    {"name": "Unstable Pyrite", "expansion": "Outcasts"},
+    {"name": "Vigorous Sunstone", "expansion": "Outcasts"}
+  ];
+  const RELICS = [
+    {"name": "Blasting Staff", "expansion": "Core"},
+    {"name": "Focusing Orb", "expansion": "Core"},
+    {"name": "Mage's Talisman", "expansion": "Core"},
+    {"name": "Unstable Prism", "expansion": "Core"},
+    {"name": "Flexing Dagger", "expansion": "Core"},
+    {"name": "Bottled Vortex", "expansion": "Core"},
+    {"name": "Marble Galaxy", "expansion": "The New Age"},
+    {"name": "Galvanized Bauble", "expansion": "The New Age"},
+    {"name": "Caged Fire", "expansion": "The New Age"},
+    {"name": "Pain Conduit", "expansion": "The New Age"},
+    {"name": "Aether Conduit", "expansion": "The New Age"},
+    {"name": "Link Conduit", "expansion": "The New Age"},
+    {"name": "Well of Energy", "expansion": "The New Age"},
+    {"name": "Molten Hammer", "expansion": "The Nameless"},
+    {"name": "Temporal Helix", "expansion": "The Nameless"},
+    {"name": "Dimensional Key", "expansion": "The Void"},
+    {"name": "Eternity Charm", "expansion": "The Void"},
+    {"name": "Astral Cube", "expansion": "The Outer Dark"},
+    {"name": "Riddlesphere", "expansion": "The Outer Dark"},
+    {"name": "Bottled Sun", "expansion": "Outcasts"},
+    {"name": "Carnivorous Roox", "expansion": "Outcasts"},
+    {"name": "Chain of Retrieval", "expansion": "Outcasts"},
+    {"name": "Destiny Forger", "expansion": "Outcasts"},
+    {"name": "Orb of the Deep", "expansion": "Outcasts"},
+    {"name": "Reconstituting Circuit", "expansion": "Outcasts"},
+    {"name": "Rift Dagger", "expansion": "Outcasts"},
+    {"name": "Tranmuter's Lens", "expansion": "Outcasts"},
+    {"name": "Unhinged Vortex", "expansion": "Outcasts"}
+  ];
+  const SPELLS = [
+    {"name": "Amplify Vision", "expansion": "Core"},
+    {"name": "Dark Fire", "expansion": "Core"},
+    {"name": "Oblivion Swell", "expansion": "Core"},
+    {"name": "Wildfire Whip", "expansion": "Core"},
+    {"name": "Feral Lightning", "expansion": "Core"},
+    {"name": "Planar Insight", "expansion": "Core"},
+    {"name": "Ignite", "expansion": "Core"},
+    {"name": "Spectral Echo", "expansion": "Core"},
+    {"name": "Chaos Arc", "expansion": "Core"},
+    {"name": "Consuming Void", "expansion": "Core"},
+    {"name": "Lava Tendril", "expansion": "Core"},
+    {"name": "Essence Theft", "expansion": "Core"},
+    {"name": "Arcane Nexus", "expansion": "Core"},
+    {"name": "Phoenix Flame", "expansion": "Core"},
+    {"name": "Spirit Lift", "expansion": "The New Age"},
+    {"name": "Tethered Darts", "expansion": "The New Age"},
+    {"name": "Reverbating Shock", "expansion": "The New Age"},
+    {"name": "Force Amplifier", "expansion": "The New Age"},
+    {"name": "Fatal Harmony", "expansion": "The New Age"},
+    {"name": "Bouncing Boom", "expansion": "The New Age"},
+    {"name": "Deluge of Power", "expansion": "The New Age"},
+    {"name": "Patterned Strike", "expansion": "The New Age"},
+    {"name": "Imbued Smash", "expansion": "The New Age"},
+    {"name": "Blaze", "expansion": "The Nameless"},
+    {"name": "Scrying Bolt", "expansion": "The Nameless"},
+    {"name": "Sage's Brand", "expansion": "The Nameless"},
+    {"name": "Radiance", "expansion": "The Nameless"},
+    {"name": "Resonate", "expansion": "The Void"},
+    {"name": "Conflagration", "expansion": "The Void"},
+    {"name": "Fulminate", "expansion": "The Void"},
+    {"name": "Inner Fire", "expansion": "The Void"},
+    {"name": "Thermal Dart", "expansion": "The Void"},
+    {"name": "Char", "expansion": "The Outer Dark"},
+    {"name": "Catalyst", "expansion": "The Outer Dark"},
+    {"name": "Feedback Aura", "expansion": "The Outer Dark"},
+    {"name": "Nether Conduit", "expansion": "The Outer Dark"},
+    {"name": "Pyromancy", "expansion": "The Outer Dark"},
+    {"name": "Scorch", "expansion": "The Outer Dark"},
+    {"name": "Arcane Relay", "expansion": "Outcasts"},
+    {"name": "Dizzying Burst", "expansion": "Outcasts"},
+    {"name": "Fortified Frost", "expansion": "Outcasts"},
+    {"name": "Gathered Will", "expansion": "Outcasts"},
+    {"name": "Hasted Intellect", "expansion": "Outcasts"},
+    {"name": "Infused Ignition", "expansion": "Outcasts"},
+    {"name": "Lightning Arrow", "expansion": "Outcasts"},
+    {"name": "Paired Storm", "expansion": "Outcasts"},
+    {"name": "Radiant Conflux", "expansion": "Outcasts"},
+    {"name": "Shattering Bolt", "expansion": "Outcasts"},
+    {"name": "Swarm of Flame", "expansion": "Outcasts"},
+    {"name": "Tornado of Insight", "expansion": "Outcasts"},
+    {"name": "Twisted Fang", "expansion": "Outcasts"},
+    {"name": "Unstable Rift", "expansion": "Outcasts"}
+  ];
+
+  // kind is "mage", "nemesis" or "other" (the empty placeholder)
+  const withExpansion = card => ({ ...card, expansion: EXPANSIONS.find(e => e.name === card.expansion) });
+  const MAGES = MAGE_DATA.map(withExpansion).map(c => ({ ...c, kind: "mage" }));
+  const NEMESES = NEMESIS_DATA.map(withExpansion).map(c => ({ ...c, kind: "nemesis" }));
+  const GEM_CARDS = GEMS.map(withExpansion);
+  const RELIC_CARDS = RELICS.map(withExpansion);
+  const SPELL_CARDS = SPELLS.map(withExpansion);
+  const EMPTY_TURN_CARD = { name: "", kind: "other" };
+
+  /* ---------- Helpers ---------- */
+  const $ = selector => document.querySelector(selector);
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const compareByName = (a, b) => a.name.localeCompare(b.name);
+  const isNemesis = p => p.kind === "nemesis";
+  const isMage = p => p.kind === "mage";
+  const makeTurnCard = (name, kind) => ({ name, kind });
+
+  // Adds the item to the list, or removes it if already present (matched by name)
+  const toggleByName = (list, item) =>
+    list.some(i => i.name === item.name) ? list.filter(i => i.name !== item.name) : list.concat(item);
+
+  function shuffle(items) {
+    const array = [...items];
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
+  // n random items, sorted by name
+  function pickRandom(items, count = 1) {
+    return shuffle(items).slice(0, count).sort(compareByName);
+  }
+
+  /* ---------- State ---------- */
+  const state = {
+    expansions: [...EXPANSIONS], // selected expansions
+    nemesis: null,
+    mages: [],
+    numberOfPlayers: 2,
+    supply: { gems: [], relics: [], spells: [] },
+    openDropdown: null // id of the open dropdown
+  };
+
+  let turn = createTurn();
+  let modal = null;
+
+  function createTurn() {
+    return { remaining: [], used: [], current: EMPTY_TURN_CARD, delayPassed: true, reminder: false, peek: false };
+  }
+
+  const isInSelectedExpansion = card => state.expansions.some(e => e.name === card.expansion.name);
+  const getAvailableMages = () => MAGES.filter(isInSelectedExpansion).sort(compareByName);
+  const getAvailableNemeses = () => NEMESES.filter(isInSelectedExpansion).sort(compareByName);
+  const shouldShowExpansionAbbreviations = () => state.expansions.length > 1;
+
+  // The 6 turn cards: mages (or numbered placeholders) plus two nemesis cards
+  function buildTurnCards() {
+    const nemesis = state.nemesis || makeTurnCard("Nemesis", "nemesis");
+    const nemeses = [nemesis, nemesis];
+    if (nemesis.name === "Thief of Dreams") nemeses[0] = makeTurnCard("Delirium", "nemesis");
+    const mages = state.mages.length
+      ? state.mages
+      : Array.from({ length: state.numberOfPlayers }, (_, i) => makeTurnCard(String(i + 1), "mage"));
+
+    switch (mages.length) {
+      case 1: return [mages[0], mages[0], mages[0]].concat(nemeses);
+      case 2: return mages.concat(mages, nemeses);
+      case 3: return mages.concat(makeTurnCard("Wild", "mage"), nemeses);
+      case 4: return mages.concat(nemeses);
+      default: throw new Error("Inapplicable number of players selected.");
+    }
+  }
+
+  /* ---------- Setup view ---------- */
+  function renderCardLabel(card) {
+    return `<span>${escapeHtml(card.name)}</span>` +
+      (shouldShowExpansionAbbreviations() ? `<span class="expansion-info">&nbsp;(${escapeHtml(card.expansion.abbreviation)})</span>` : "");
+  }
+
+  function renderDropdown(id, options, selected, placeholder, labelFn) {
+    const open = state.openDropdown === id;
+    const text = selected.length
+      ? selected.map(labelFn).join(", ")
+      : `<span class="placeholder">${escapeHtml(placeholder)}</span>`;
+    const list = open
+      ? `<ul class="dropdown-list">${options.map((o, i) =>
+          `<li class="dropdown-option${selected.some(s => s.name === o.name) ? " selected" : ""}" data-action="dropdown-pick" data-dropdown="${id}" data-i="${i}">${escapeHtml(o.name)}</li>`
+        ).join("")}</ul>`
+      : "";
+    return `<div class="dropdown${open ? " open" : ""}">
+      <div class="dropdown-toggle" data-action="dropdown-toggle" data-dropdown="${id}"><span>${text}</span><span class="dropdown-arrow"></span></div>
+      ${list}
+    </div>`;
+  }
+
+  function renderSupplyList(title, cards) {
+    if (!cards.length) return "";
+    return `<h4>${title}</h4><ul class="cards">${cards.map(c => `<li>${renderCardLabel(c)}</li>`).join("")}</ul>`;
+  }
+
+  function renderSetup() {
+    const n = state.numberOfPlayers;
+    return `<div class="setup-container">
+      <h3>Number of players</h3>
+      <div class="number-of-players-selection">
+        <button data-action="players-dec" ${n === 1 ? "disabled" : ""}>&minus;</button>
+        <span>${n}</span>
+        <button data-action="players-inc" ${n === 4 ? "disabled" : ""}>&plus;</button>
+      </div>
+
+      <h3>Expansions</h3>
+      ${renderDropdown("expansions", EXPANSIONS, state.expansions, "Select expansions to use", e => escapeHtml(e.name))}
+
+      <h3>Nemesis</h3>
+      ${renderDropdown("nemesis", getAvailableNemeses(), state.nemesis ? [state.nemesis] : [], "Select nemesis", renderCardLabel)}
+      <button class="randomize-btn" data-action="random-nemesis">Select random nemesis</button>
+
+      <h3>Mages</h3>
+      ${renderDropdown("mages", getAvailableMages(), state.mages, "Select mages", renderCardLabel)}
+      <button class="randomize-btn" data-action="random-mages">Select random mages</button>
+
+      <h3>Supply Cards</h3>
+      <button class="randomize-btn" data-action="random-supply">Select random supply cards</button>
+      ${renderSupplyList("Gems", state.supply.gems)}
+      ${renderSupplyList("Relics", state.supply.relics)}
+      ${renderSupplyList("Spells", state.supply.spells)}
+    </div>`;
+  }
+
+  function pickDropdownOption(id, index) {
+    if (id === "expansions") {
+      const toggled = toggleByName(state.expansions, EXPANSIONS[index]);
+      state.expansions = EXPANSIONS.filter(e => toggled.includes(e)); // keep list order
+      // Drop selections that belong to a de-selected expansion
+      if (state.nemesis && !isInSelectedExpansion(state.nemesis)) state.nemesis = null;
+      state.mages = state.mages.filter(isInSelectedExpansion);
+    } else if (id === "nemesis") {
+      const option = getAvailableNemeses()[index];
+      state.nemesis = state.nemesis && state.nemesis.name === option.name ? null : option;
+      state.openDropdown = null;
+    } else if (id === "mages") {
+      const option = getAvailableMages()[index];
+      const toggled = toggleByName(state.mages, option);
+      if (toggled.length <= 4) state.mages = toggled; // a deck supports at most 4 mages
+    }
+  }
+
+  function randomizeSupply() {
+    const pick = (cards, count) => pickRandom(cards.filter(isInSelectedExpansion), count);
+    state.supply = { gems: pick(GEM_CARDS, 3), relics: pick(RELIC_CARDS, 2), spells: pick(SPELL_CARDS, 4) };
+  }
+
+  /* ---------- Turn order logic ---------- */
+  const hasGameStarted = () => turn.remaining.length > 0 || turn.used.length > 0;
+
+  function startNewRound() {
+    turn.used = [];
+    turn.remaining = shuffle(buildTurnCards());
+  }
+
+  function peekTopCard() {
+    if (!turn.remaining.length) startNewRound();
+    return turn.remaining[0];
+  }
+
+  function getUniqueUsedMages() {
+    const mages = turn.used.filter(isMage);
+    return mages.filter((mage, i) => mages.findIndex(m => m.name === mage.name) === i);
+  }
+
+  function advanceTurn() {
+    const t = turn;
+    t.reminder = false;
+    t.delayPassed = false;
+    setTimeout(() => {
+      t.delayPassed = true;
+      const button = $(".next-turn-btn");
+      if (t === turn && button) button.disabled = false;
+    }, 2000);
+    if (!t.remaining.length) startNewRound();
+    t.current = t.remaining.shift();
+    t.used.push(t.current);
+  }
+
+  function restartGame() {
+    if (confirm("Aloita uusi peli?")) {
+      turn.current = EMPTY_TURN_CARD;
+      startNewRound();
+    }
+  }
+
+  function sunder() {
+    const usedNemeses = turn.used.filter(isNemesis);
+    if (usedNemeses.length === 0) return;
+    if (confirm("Sekoitetaanko kaikki Nemesis-vuorot pakkaan?")) {
+      turn.used = turn.used.filter(p => !isNemesis(p));
+      turn.remaining = shuffle(turn.remaining.concat(usedNemeses));
+      turn.current = EMPTY_TURN_CARD;
+    }
+  }
+
+  function shuffleUsedMageIntoDeck(selected) {
+    turn.remaining = shuffle(turn.remaining.concat(selected));
+    const index = turn.used.findIndex(p => p.name === selected.name);
+    turn.used.splice(index, 1);
+    turn.reminder = true;
+  }
+
+  function shuffleExcludingMage(selected) {
+    startNewRound();
+    turn.used.push(selected);
+    const index = turn.remaining.findIndex(p => p.name === selected.name);
+    turn.remaining.splice(index, 1);
+    turn.reminder = true;
+  }
+
+  /* ---------- Turn order view ---------- */
+  function renderUsedTurns() {
+    const last = turn.used.length - 1;
+    return turn.used.map((p, i) =>
+      `<span${i === last && turn.current.name !== "" ? " hidden" : ""}${isNemesis(p) ? ' class="nemesis-turn"' : ""}>${escapeHtml(p.name.substring(0, 3))}</span>`
+    ).join("");
+  }
+
+  function renderTurnIndicator() {
+    if (turn.peek) {
+      const p = peekTopCard();
+      return `<div class="turn-indicator next-turn${isNemesis(p) ? " nemesis-turn" : ""}">${escapeHtml(p.name)}</div>`;
+    }
+    const p = turn.current;
+    const cls = (isNemesis(p) ? " nemesis-turn" : "") + (turn.reminder ? " reminder" : "");
+    return `<div class="turn-indicator current-turn${cls}">${escapeHtml(p.name)}</div>`;
+  }
+
+  function renderTurnOrder() {
+    const idle = !hasGameStarted();
+    const hasLash = state.mages.some(m => m.name === "Lash");
+    const hasGateWitch = state.nemesis && state.nemesis.name === "Gate Witch";
+    const noUsedMages = getUniqueUsedMages().length === 0;
+    const indicator = renderTurnIndicator(); // may start a new round, so before the used list
+    return `<div id="turns-container">
+      <div class="header-row">
+        <button class="restart-icon" data-action="restart" aria-label="Restart game">&#8634;</button>
+        <h3 class="nemesis-name">${escapeHtml(state.nemesis ? state.nemesis.name : "")}</h3>
+      </div>
+      <div id="used-turns">${renderUsedTurns()}</div>
+      ${indicator}
+      <div class="secondary-actions">
+        <button class="btn" data-action="peek" ${idle ? "disabled" : ""}>Peek</button>
+        <button class="btn" data-action="reorder" ${idle ? "disabled" : ""}>Reorder</button>
+        <button class="btn" data-action="sunder" ${idle || !isNemesis(turn.current) ? "disabled" : ""}>Sunder</button>
+        <button class="btn" data-action="shuffle-mage" ${idle || noUsedMages ? "disabled" : ""}>Shuffle mage to deck</button>
+        ${hasLash ? `<button class="btn" data-action="quartz" ${idle ? "disabled" : ""}>Quartz Shard</button>` : ""}
+        ${hasGateWitch ? `<button class="btn" data-action="shuffle-excluding" ${noUsedMages ? "disabled" : ""}>Shuffle excluding mage</button>` : ""}
+      </div>
+      <button class="next-turn-btn" data-action="next" ${turn.delayPassed ? "" : "disabled"}>Next turn</button>
+    </div>`;
+  }
+
+  // Updates only what changes while "Peek" is held, so the pressed button stays in the DOM
+  function updatePeekDisplay() {
+    const indicator = $("#turns-container .turn-indicator");
+    if (!indicator) return;
+    indicator.outerHTML = renderTurnIndicator();
+    $("#used-turns").innerHTML = renderUsedTurns();
+  }
+
+  /* ---------- Modals ---------- */
+  function renderModal(cls, header, body) {
+    return `<div class="modal-backdrop ${cls}"><div class="modal">
+      <div class="modal-header">${header}</div>
+      <div class="modal-body">${body}</div>
+      <div class="modal-footer"><button class="btn-ok" data-action="modal-ok">OK</button></div>
+    </div></div>`;
+  }
+
+  function openModal(m) {
+    modal = m;
+    let html;
+    if (m.type === "list") {
+      const items = m.items.map((item, i) =>
+        `<label class="select-item"><input type="radio" name="list-select" value="${i}" ${i === 0 ? "checked" : ""}>` +
+        `<span class="custom-radio-control"></span>${escapeHtml(item.name)}</label>`).join("");
+      html = renderModal("select-modal", "Select player", items);
+    } else if (m.type === "reorder") {
+      const items = m.items.map((item, i) => `<div class="reorder-item" data-i="${i}">${escapeHtml(item.name)}</div>`).join("");
+      html = renderModal("reorder-modal", "Reorder turns", `<div class="reorder-items">${items}</div>`);
+    } else if (m.type === "position") {
+      const p = m.player;
+      html = renderModal("card-position-modal", "Select where to place the card",
+        `<div class="turn-indicator${isNemesis(p) ? " nemesis-turn" : ""}">${escapeHtml(p.name)}</div>
+         <div class="top-bottom-selection">
+           <input id="bottom" type="radio" name="top-bottom" value="Bottom"><label for="bottom">Bottom</label>
+           <input id="top" type="radio" name="top-bottom" value="Top" checked><label for="top">Top</label>
+         </div>`);
+    }
+    $("#modal-root").innerHTML = html;
+  }
+
+  function closeModal() {
+    modal = null;
+    $("#modal-root").innerHTML = "";
+  }
+
+  function confirmModal() {
+    const m = modal;
+    const root = $("#modal-root");
+    if (m.type === "list") {
+      const checked = root.querySelector("input:checked");
+      const item = m.items[Number(checked.value)];
+      closeModal();
+      m.onOk(item);
+    } else if (m.type === "reorder") {
+      const order = [...root.querySelectorAll(".reorder-item")].map(el => m.items[Number(el.dataset.i)]);
+      closeModal();
+      turn.remaining = order;
+    } else if (m.type === "position") {
+      const position = root.querySelector("input:checked").value;
+      closeModal();
+      if (position === "Bottom") turn.remaining.push(turn.remaining.shift());
+    }
+  }
+
+  // Drag-to-reorder for the reorder modal (mouse and touch, via pointer events)
+  let dragged = null;
+  function startDrag(e) {
+    const item = e.target.closest(".reorder-item");
+    const list = e.target.closest(".reorder-items");
+    if (!item || !list) return;
+    dragged = { item, list };
+    item.classList.add("dragging");
+    list.setPointerCapture(e.pointerId);
+  }
+  function moveDrag(e) {
+    if (!dragged) return;
+    const { item, list } = dragged;
+    const others = [...list.children].filter(c => c !== item);
+    const before = others.find(c => {
+      const r = c.getBoundingClientRect();
+      return e.clientY < r.top + r.height / 2;
+    });
+    if (before) {
+      if (item.nextElementSibling !== before) list.insertBefore(item, before);
+    } else if (list.lastElementChild !== item) {
+      list.appendChild(item);
+    }
+  }
+  function endDrag() {
+    if (dragged) dragged.item.classList.remove("dragging");
+    dragged = null;
+  }
+
+  /* ---------- Rendering & routing ---------- */
+  function getCurrentRoute() {
+    return location.hash === "#/turn-order" ? "turn-order" : "setup";
+  }
+
+  function renderPage() {
+    const route = getCurrentRoute();
+    document.querySelectorAll(".top-panel-link").forEach(a =>
+      a.classList.toggle("active", a.dataset.route === route));
+    $("#view").innerHTML = route === "setup" ? renderSetup() : renderTurnOrder();
+  }
+
+  window.addEventListener("hashchange", () => {
+    turn = createTurn(); // the deck is rebuilt from the current setup each time the page is opened
+    state.openDropdown = null;
+    closeModal();
+    renderPage();
+  });
+
+  /* ---------- Events ---------- */
+  const openUsedMagePicker = onOk => () => {
+    const items = getUniqueUsedMages();
+    if (items.length) openModal({ type: "list", items, onOk });
+  };
+
+  // Every action re-renders the page afterwards; el is the clicked [data-action] element
+  const actions = {
+    "dropdown-toggle": el => { state.openDropdown = state.openDropdown === el.dataset.dropdown ? null : el.dataset.dropdown; },
+    "dropdown-pick": el => pickDropdownOption(el.dataset.dropdown, Number(el.dataset.i)),
+    "players-dec": () => { state.numberOfPlayers = Math.max(1, state.numberOfPlayers - 1); },
+    "players-inc": () => { state.numberOfPlayers = Math.min(4, state.numberOfPlayers + 1); },
+    "random-nemesis": () => { state.nemesis = pickRandom(getAvailableNemeses())[0] || null; },
+    "random-mages": () => { state.mages = pickRandom(getAvailableMages(), state.numberOfPlayers); },
+    "random-supply": randomizeSupply,
+
+    "next": advanceTurn,
+    "restart": restartGame,
+    "sunder": sunder,
+    "reorder": () => openModal({ type: "reorder", items: turn.remaining.slice() }),
+    "quartz": () => openModal({ type: "position", player: peekTopCard() }),
+    "shuffle-mage": openUsedMagePicker(shuffleUsedMageIntoDeck),
+    "shuffle-excluding": openUsedMagePicker(shuffleExcludingMage),
+    "modal-ok": confirmModal
+  };
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-action]");
+    const action = el && actions[el.dataset.action];
+
+    // Click outside an open dropdown closes it
+    const closesDropdown = state.openDropdown && !e.target.closest(".dropdown");
+    if (closesDropdown) state.openDropdown = null;
+
+    if (action) action(el);
+    if (action || closesDropdown) renderPage();
+  });
+
+  // "Peek" is shown only while the button is held down
+  document.addEventListener("pointerdown", e => {
+    if (e.target.closest("[data-action=peek]:not(:disabled)")) {
+      turn.peek = true;
+      updatePeekDisplay();
+    } else {
+      startDrag(e);
+    }
+  });
+  const handlePointerRelease = () => {
+    if (turn.peek) {
+      turn.peek = false;
+      updatePeekDisplay();
+    }
+    endDrag();
+  };
+  document.addEventListener("pointerup", handlePointerRelease);
+  document.addEventListener("pointercancel", handlePointerRelease);
+  document.addEventListener("pointermove", moveDrag);
+  document.addEventListener("contextmenu", e => {
+    if (e.target.closest("[data-action=peek]")) e.preventDefault();
+  });
+
+  /* ---------- Start ---------- */
+  if (!location.hash) history.replaceState(null, "", "#/setup");
+  renderPage();
+})();
+</script>
+</body>
 </html>

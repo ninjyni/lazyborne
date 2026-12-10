@@ -1,21 +1,3 @@
 # lazyborne
 
-## Project setup
-```
-npm install
-```
-
-### Compiles and hot-reloads for development
-```
-npm run dev
-```
-
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
+A single-file, dependency-free helper for Aeon's End: setup randomizer and turn order deck.
